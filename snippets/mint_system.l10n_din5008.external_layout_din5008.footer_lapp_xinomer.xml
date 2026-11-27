@@ -3,7 +3,7 @@
         <style>
       table#footer {
         font-family: arial;
-        font-size: 10px;
+        font-size: 11px;
         line-height: 1.3;
       }
       table#footer tr {
