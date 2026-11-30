@@ -164,6 +164,22 @@ Inherit ID: `hr.plan_wizard`
 ```
 Source: [snippets/mint_system.hr.plan_wizard.plan_permission.xml](https://github.com/Mint-System/Odoo-Build/tree/main/snippets/mint_system.hr.plan_wizard.plan_permission.xml)
 
+## Res Users View Form Preferences
+
+### Hide Pin
+
+ID: `mint_system.hr.res_users_view_form_preferences.hide_pin`
+
+Inherit ID: `hr.res_users_view_form_preferences`
+
+```xml
+<data priority="50" type="form" model="res.users">
+    <xpath expr="//group[@name='other_preferences']/field[@name='pin']" position="replace"/>
+</data>
+
+```
+Source: [snippets/mint_system.hr.res_users_view_form_preferences.hide_pin.xml](https://github.com/Mint-System/Odoo-Build/tree/main/snippets/mint_system.hr.res_users_view_form_preferences.hide_pin.xml)
+
 ## Res Users View Form Profile
 
 ### Show Identification Id

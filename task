@@ -2,11 +2,6 @@
 # Usage: https://taskfile.build/usage/
 set -e
 
-if [[ -f ".env" ]]; then
-    # shellcheck source=/dev/null
-    source ".env"
-fi
-
 help-table() {
     local -a rows
     local max_cmd=7 max_opt=6 max_desc=11
@@ -188,7 +183,7 @@ help-table() {
     rows+=("init-odoo-jupyter|<path>|Init jupyter lab directory.")
     rows+=("start-odoo-jupyter|<path>[db]|Start jupyter lab in directory.")
     rows+=("exec-odoo-jupyter|<path>[db]|Run jupyter notebook with papermill.")
-    
+
     for row in "${rows[@]}"; do
         IFS='|' read -r cmd opt desc <<< "$row"
         (( ${#cmd} > max_cmd )) && max_cmd=${#cmd}
@@ -212,7 +207,7 @@ help-table() {
         if [[ "$cmd" =~ ^===.*===$ ]]; then
             group_name="${cmd/===/}"
             group_name="${group_name/===/}"
-            
+
             if [ "$first_row" = true ]; then
                 first_row=false
             else
@@ -221,7 +216,7 @@ help-table() {
                     "$max_opt" "$(printf '%*s' "$max_opt" '' | tr ' ' '-')" \
                     "$max_desc" "$(printf '%*s' "$max_desc" '' | tr ' ' '-')"
             fi
-            
+
             local left_pad=$(( (max_cmd - ${#group_name}) / 2 ))
             local right_pad=$(( max_cmd - left_pad - ${#group_name} ))
             printf '| %*s%s%*s | %*s | %*s |\n' \
@@ -230,7 +225,7 @@ help-table() {
                 "$right_pad" "" \
                 "$max_opt" "" \
                 "$max_desc" ""
-            
+
             printf '|-%*s-|-%*s-|-%*s-|\n' \
                 "$max_cmd" "$(printf '%*s' "$max_cmd" '' | tr ' ' '-')" \
                 "$max_opt" "$(printf '%*s' "$max_opt" '' | tr ' ' '-')" \
@@ -244,6 +239,7 @@ help-table() {
         fi
     done
 }
+
 help() {
     local grep_pattern
     echo
@@ -260,6 +256,13 @@ help() {
     echo
 }
 
+# Updateable env vars
+
+# Source .env first, because ODOO_VERSION is derived from ODOO_REVISION below.
+if [[ -f ".env" ]]; then
+    # shellcheck source=/dev/null
+    source ".env"
+fi
 
 # Static env vars
 
@@ -267,8 +270,6 @@ ODOO_RC="odoo.conf"
 export PYTHONPATH="$PWD/odoo" # Required so upgrade-util does not overwrite the odoo namespace
 ODOO_VERSION=$(echo "$ODOO_REVISION" | cut -d'.' -f1-2)
 CONTAINER_CONFIG="$HOME/.docker/$CONTAINER_REGISTRY"
-
-# Updateable env vars
 
 USER_ORG=${USER_ORG:=Mint-System}
 DB_NAME=${DB_NAME:="$ODOO_VERSION"}
@@ -378,8 +379,14 @@ container-ps() {
 }
 
 build-odoo() {
+    if [[ -z "$ODOO_REVISION" || ! -f "revisions/$ODOO_REVISION" ]]; then
+        echo "Revision '$ODOO_REVISION' is unset or missing in revisions folder."
+        exit 1
+    fi
+
     odoo_date=$(echo "$ODOO_REVISION" | cut -d'.' -f3-)
     source "revisions/$ODOO_REVISION"
+    ODOO_VERSION=$(echo "$ODOO_REVISION" | cut -d'.' -f1-2)
     manifest_file="images/odoo/Dockerfile"
     container_tag="odoo:$ODOO_VERSION"
     container_revision_tag="odoo:$ODOO_REVISION"
@@ -403,6 +410,10 @@ build-odoo() {
             ;;
         "20.0")
             local python_version="3.13"
+            ;;
+        *)
+            echo "Unsupported Odoo version '$ODOO_VERSION'."
+            exit 1
             ;;
     esac
 
@@ -902,38 +913,63 @@ checkout-revision() {
     git -C themes checkout $ODOO_THEME_REF
 }
 
+# Internal helper, not a command.
+_fetch-ref-by-date() {
+    # Resolve the last commit before a date for a branch and print its hash.
+    # Shallow clones hide history below the graft, so 'rev-list --before' needs a deeper clone.
+    local repo="$1"
+    local branch="$2"
+    local before_date="$3"
+
+    local ref=$(git -C "$repo" rev-list -n 1 --before="$before_date" "origin/$branch" 2>/dev/null)
+
+    # Deepening by depth is cheap; only fall back to a full fetch when it does not help.
+    local depth
+    for depth in 500 2000 10000; do
+        [[ -n "$ref" ]] && break
+        echo "Deepen $repo to depth $depth for $before_date." >&2
+        git -C "$repo" fetch --depth="$depth" origin "$branch" >/dev/null 2>&1 || true
+        ref=$(git -C "$repo" rev-list -n 1 --before="$before_date" "origin/$branch" 2>/dev/null)
+    done
+
+    if [[ -z "$ref" ]]; then
+        echo "Deepen $repo: no commit before $before_date reachable, fetching full history." >&2
+        git -C "$repo" fetch --unshallow origin >/dev/null 2>&1 || true
+        ref=$(git -C "$repo" rev-list -n 1 --before="$before_date" "origin/$branch" 2>/dev/null)
+    fi
+
+    if [[ -z "$ref" ]]; then
+        echo "No commit on $repo branch $branch before $before_date." >&2
+        return 1
+    fi
+
+    echo "$ref"
+}
+
 create-revision() {
-    if [[ -z "$1" ]]; then echo "\$1/revision is empty."; exit; fi
+    if [[ -z "$1" ]]; then echo "$1/revision is empty."; exit; fi
 
     local revision="$1"
     local odoo_date=$(echo "$revision" | cut -d'.' -f3-)
     local before_date=$(date -d "$odoo_date -1 day" +"%Y-%m-%d")
     echo "Checkout Odoo repos on $before_date."
 
-    # Get git commit by date
-    cd odoo
-    git fetch
-    echo -e "\nShow last 3 commits from $before_date:"
-    git --no-pager log -n 3 --pretty=format:"%h %ad %s" --date=short --before="$before_date" origin/$ODOO_VERSION
-    local ref=$(git rev-list -n 1 --before="$before_date" origin/$ODOO_VERSION)
-    git checkout "$ref"
-    cd ..
+    local ref enterprise_ref theme_ref
+    for repo in odoo enterprise themes; do
+        echo -e "\nShow last 3 commits from $before_date in $repo:"
+        git -C "$repo" fetch origin "$ODOO_VERSION" >/dev/null 2>&1 || true
+        git -C "$repo" --no-pager log -n 3 --pretty=format:"%h %ad %s" --date=short --before="$before_date" "origin/$ODOO_VERSION" 2>/dev/null
+        echo
+        git -C "$repo" checkout "origin/$ODOO_VERSION" >/dev/null 2>&1 || true
+    done
 
-    cd enterprise
-    git fetch
-    echo -e "\nShow last 3 commits from $before_date:"
-    git --no-pager log -n 3 --pretty=format:"%h %ad %s" --date=short --before="$before_date" origin/$ODOO_VERSION
-    local enterprise_ref=$(git rev-list -n 1 --before="$before_date" origin/$ODOO_VERSION)
-    git checkout "$enterprise_ref"
-    cd ..
+    ref=$(_fetch-ref-by-date odoo "$ODOO_VERSION" "$before_date")
+    enterprise_ref=$(_fetch-ref-by-date enterprise "$ODOO_VERSION" "$before_date")
+    theme_ref=$(_fetch-ref-by-date themes "$ODOO_VERSION" "$before_date")
 
-    cd themes
-    git fetch
-    echo -e "\nShow last 3 commits from $before_date:"
-    git --no-pager log -n 3 --pretty=format:"%h %ad %s" --date=short --before="$before_date" origin/$ODOO_VERSION
-    local theme_ref=$(git rev-list -n 1 --before="$before_date" origin/$ODOO_VERSION)
-    git checkout "$theme_ref"
-    cd ..
+    git -C odoo checkout "$ref"
+    git -C enterprise checkout "$enterprise_ref"
+    git -C themes checkout "$theme_ref"
 
     echo -e "\nCreate revision: $revision"
     export ODOO_REVISION=$revision
@@ -952,6 +988,11 @@ commit-and-push-revision() {
         ODOO_REVISION=$(basename "$1")
     fi
 
+    if [[ -z "$ODOO_REVISION" || ! -f "revisions/$ODOO_REVISION" ]]; then
+        echo "Revision file 'revisions/$ODOO_REVISION' is missing."
+        exit 1
+    fi
+
     echo "Remove existing tag $ODOO_REVISION"
     git tag -d "$ODOO_REVISION" 2>/dev/null || true
 
@@ -959,6 +1000,12 @@ commit-and-push-revision() {
     if ! git diff --quiet HEAD || ! git diff --cached --quiet; then
         echo "Commit changes for revision $ODOO_REVISION"
         git commit --all --message "feat(revision): release $ODOO_REVISION"
+    fi
+
+    # Prevent tagging HEAD when the revision file itself was never committed.
+    if ! git ls-files --error-unmatch "revisions/$ODOO_REVISION" >/dev/null 2>&1; then
+        echo "Revision file 'revisions/$ODOO_REVISION' is not tracked, refuse to tag HEAD."
+        exit 1
     fi
 
     echo "Tag commit with $ODOO_REVISION"
