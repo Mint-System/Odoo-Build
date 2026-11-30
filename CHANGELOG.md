@@ -37,6 +37,7 @@ All notable changes to this project will be documented in this file. The format 
 
 ### Fixed
 
+- Fixed `build-odoo` failing with `invalid tag "mintsystem/odoo:": invalid reference format` on every revision: sourcing `.env` was moved below the static env vars, so `ODOO_VERSION` was derived from an empty `ODOO_REVISION`. `.env` is now sourced before `ODOO_VERSION` is computed, `build-odoo` derives `ODOO_VERSION` from the revision file and exits on a missing revision or unsupported version.
 - Fixed `versions/19.0/.gitmodules` pointing `addons/account_financial_reporting` at the non-existent repo `Mint-System/Odoo-Apps-account_financial_reporting`; it now uses `Mint-System/Odoo-Apps-Account-Financial-Reporting.git` like the other versions.
 - Renamed the `addons/hr/` submodule key and path to `addons/hr` (trailing slash prevented `git config --get` lookups) and replaced its `commit = HEAD` placeholder with the actual hash.
 - Fixed `checkout` command leaving git folders on a branch tip instead of the pinned revision: the version branch is now switched before the commit checkout, and `checkout-git-folder` moves the local branch onto the checked out commit instead of detaching `HEAD`.

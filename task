@@ -2,11 +2,6 @@
 # Usage: https://taskfile.build/usage/
 set -e
 
-if [[ -f ".env" ]]; then
-    # shellcheck source=/dev/null
-    source ".env"
-fi
-
 help-table() {
     local -a rows
     local max_cmd=7 max_opt=6 max_desc=11
@@ -188,7 +183,7 @@ help-table() {
     rows+=("init-odoo-jupyter|<path>|Init jupyter lab directory.")
     rows+=("start-odoo-jupyter|<path>[db]|Start jupyter lab in directory.")
     rows+=("exec-odoo-jupyter|<path>[db]|Run jupyter notebook with papermill.")
-    
+
     for row in "${rows[@]}"; do
         IFS='|' read -r cmd opt desc <<< "$row"
         (( ${#cmd} > max_cmd )) && max_cmd=${#cmd}
@@ -212,7 +207,7 @@ help-table() {
         if [[ "$cmd" =~ ^===.*===$ ]]; then
             group_name="${cmd/===/}"
             group_name="${group_name/===/}"
-            
+
             if [ "$first_row" = true ]; then
                 first_row=false
             else
@@ -221,7 +216,7 @@ help-table() {
                     "$max_opt" "$(printf '%*s' "$max_opt" '' | tr ' ' '-')" \
                     "$max_desc" "$(printf '%*s' "$max_desc" '' | tr ' ' '-')"
             fi
-            
+
             local left_pad=$(( (max_cmd - ${#group_name}) / 2 ))
             local right_pad=$(( max_cmd - left_pad - ${#group_name} ))
             printf '| %*s%s%*s | %*s | %*s |\n' \
@@ -230,7 +225,7 @@ help-table() {
                 "$right_pad" "" \
                 "$max_opt" "" \
                 "$max_desc" ""
-            
+
             printf '|-%*s-|-%*s-|-%*s-|\n' \
                 "$max_cmd" "$(printf '%*s' "$max_cmd" '' | tr ' ' '-')" \
                 "$max_opt" "$(printf '%*s' "$max_opt" '' | tr ' ' '-')" \
@@ -244,6 +239,7 @@ help-table() {
         fi
     done
 }
+
 help() {
     local grep_pattern
     echo
@@ -260,6 +256,13 @@ help() {
     echo
 }
 
+# Updateable env vars
+
+# Source .env first, because ODOO_VERSION is derived from ODOO_REVISION below.
+if [[ -f ".env" ]]; then
+    # shellcheck source=/dev/null
+    source ".env"
+fi
 
 # Static env vars
 
@@ -267,8 +270,6 @@ ODOO_RC="odoo.conf"
 export PYTHONPATH="$PWD/odoo" # Required so upgrade-util does not overwrite the odoo namespace
 ODOO_VERSION=$(echo "$ODOO_REVISION" | cut -d'.' -f1-2)
 CONTAINER_CONFIG="$HOME/.docker/$CONTAINER_REGISTRY"
-
-# Updateable env vars
 
 USER_ORG=${USER_ORG:=Mint-System}
 DB_NAME=${DB_NAME:="$ODOO_VERSION"}
@@ -378,8 +379,14 @@ container-ps() {
 }
 
 build-odoo() {
+    if [[ -z "$ODOO_REVISION" || ! -f "revisions/$ODOO_REVISION" ]]; then
+        echo "Revision '$ODOO_REVISION' is unset or missing in revisions folder."
+        exit 1
+    fi
+
     odoo_date=$(echo "$ODOO_REVISION" | cut -d'.' -f3-)
     source "revisions/$ODOO_REVISION"
+    ODOO_VERSION=$(echo "$ODOO_REVISION" | cut -d'.' -f1-2)
     manifest_file="images/odoo/Dockerfile"
     container_tag="odoo:$ODOO_VERSION"
     container_revision_tag="odoo:$ODOO_REVISION"
@@ -403,6 +410,10 @@ build-odoo() {
             ;;
         "20.0")
             local python_version="3.13"
+            ;;
+        *)
+            echo "Unsupported Odoo version '$ODOO_VERSION'."
+            exit 1
             ;;
     esac
 
