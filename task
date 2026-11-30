@@ -963,6 +963,11 @@ commit-and-push-revision() {
         ODOO_REVISION=$(basename "$1")
     fi
 
+    if [[ -z "$ODOO_REVISION" || ! -f "revisions/$ODOO_REVISION" ]]; then
+        echo "Revision file 'revisions/$ODOO_REVISION' is missing."
+        exit 1
+    fi
+
     echo "Remove existing tag $ODOO_REVISION"
     git tag -d "$ODOO_REVISION" 2>/dev/null || true
 
@@ -970,6 +975,12 @@ commit-and-push-revision() {
     if ! git diff --quiet HEAD || ! git diff --cached --quiet; then
         echo "Commit changes for revision $ODOO_REVISION"
         git commit --all --message "feat(revision): release $ODOO_REVISION"
+    fi
+
+    # Prevent tagging HEAD when the revision file itself was never committed.
+    if ! git ls-files --error-unmatch "revisions/$ODOO_REVISION" >/dev/null 2>&1; then
+        echo "Revision file 'revisions/$ODOO_REVISION' is not tracked, refuse to tag HEAD."
+        exit 1
     fi
 
     echo "Tag commit with $ODOO_REVISION"
