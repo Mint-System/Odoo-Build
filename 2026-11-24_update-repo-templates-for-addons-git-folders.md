@@ -1,5 +1,5 @@
 ---
-commit_ref: b9bc1348b09486b6b7d6625296860adf15b0a966
+commit_ref: 747379e677c19efd95deb2b88026b1626a83b49c
 title: "Update repo templates for addons git folders"
 author: "Janik von Rotz <login@janikvonrotz.ch>"
 session_id: 01a20f72-b054-774e-a741-28aa9d6108af
