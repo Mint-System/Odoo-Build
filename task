@@ -913,38 +913,63 @@ checkout-revision() {
     git -C themes checkout $ODOO_THEME_REF
 }
 
+# Internal helper, not a command.
+_fetch-ref-by-date() {
+    # Resolve the last commit before a date for a branch and print its hash.
+    # Shallow clones hide history below the graft, so 'rev-list --before' needs a deeper clone.
+    local repo="$1"
+    local branch="$2"
+    local before_date="$3"
+
+    local ref=$(git -C "$repo" rev-list -n 1 --before="$before_date" "origin/$branch" 2>/dev/null)
+
+    # Deepening by depth is cheap; only fall back to a full fetch when it does not help.
+    local depth
+    for depth in 500 2000 10000; do
+        [[ -n "$ref" ]] && break
+        echo "Deepen $repo to depth $depth for $before_date." >&2
+        git -C "$repo" fetch --depth="$depth" origin "$branch" >/dev/null 2>&1 || true
+        ref=$(git -C "$repo" rev-list -n 1 --before="$before_date" "origin/$branch" 2>/dev/null)
+    done
+
+    if [[ -z "$ref" ]]; then
+        echo "Deepen $repo: no commit before $before_date reachable, fetching full history." >&2
+        git -C "$repo" fetch --unshallow origin >/dev/null 2>&1 || true
+        ref=$(git -C "$repo" rev-list -n 1 --before="$before_date" "origin/$branch" 2>/dev/null)
+    fi
+
+    if [[ -z "$ref" ]]; then
+        echo "No commit on $repo branch $branch before $before_date." >&2
+        return 1
+    fi
+
+    echo "$ref"
+}
+
 create-revision() {
-    if [[ -z "$1" ]]; then echo "\$1/revision is empty."; exit; fi
+    if [[ -z "$1" ]]; then echo "$1/revision is empty."; exit; fi
 
     local revision="$1"
     local odoo_date=$(echo "$revision" | cut -d'.' -f3-)
     local before_date=$(date -d "$odoo_date -1 day" +"%Y-%m-%d")
     echo "Checkout Odoo repos on $before_date."
 
-    # Get git commit by date
-    cd odoo
-    git fetch
-    echo -e "\nShow last 3 commits from $before_date:"
-    git --no-pager log -n 3 --pretty=format:"%h %ad %s" --date=short --before="$before_date" origin/$ODOO_VERSION
-    local ref=$(git rev-list -n 1 --before="$before_date" origin/$ODOO_VERSION)
-    git checkout "$ref"
-    cd ..
+    local ref enterprise_ref theme_ref
+    for repo in odoo enterprise themes; do
+        echo -e "\nShow last 3 commits from $before_date in $repo:"
+        git -C "$repo" fetch origin "$ODOO_VERSION" >/dev/null 2>&1 || true
+        git -C "$repo" --no-pager log -n 3 --pretty=format:"%h %ad %s" --date=short --before="$before_date" "origin/$ODOO_VERSION" 2>/dev/null
+        echo
+        git -C "$repo" checkout "origin/$ODOO_VERSION" >/dev/null 2>&1 || true
+    done
 
-    cd enterprise
-    git fetch
-    echo -e "\nShow last 3 commits from $before_date:"
-    git --no-pager log -n 3 --pretty=format:"%h %ad %s" --date=short --before="$before_date" origin/$ODOO_VERSION
-    local enterprise_ref=$(git rev-list -n 1 --before="$before_date" origin/$ODOO_VERSION)
-    git checkout "$enterprise_ref"
-    cd ..
+    ref=$(_fetch-ref-by-date odoo "$ODOO_VERSION" "$before_date")
+    enterprise_ref=$(_fetch-ref-by-date enterprise "$ODOO_VERSION" "$before_date")
+    theme_ref=$(_fetch-ref-by-date themes "$ODOO_VERSION" "$before_date")
 
-    cd themes
-    git fetch
-    echo -e "\nShow last 3 commits from $before_date:"
-    git --no-pager log -n 3 --pretty=format:"%h %ad %s" --date=short --before="$before_date" origin/$ODOO_VERSION
-    local theme_ref=$(git rev-list -n 1 --before="$before_date" origin/$ODOO_VERSION)
-    git checkout "$theme_ref"
-    cd ..
+    git -C odoo checkout "$ref"
+    git -C enterprise checkout "$enterprise_ref"
+    git -C themes checkout "$theme_ref"
 
     echo -e "\nCreate revision: $revision"
     export ODOO_REVISION=$revision
