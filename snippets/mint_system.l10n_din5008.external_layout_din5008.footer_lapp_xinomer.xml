@@ -15,26 +15,26 @@
             <table id="footer" style="border-top-color:#009ED5; border-top-width: 2px;">
                 <tr>
                     <td style="padding-top:7px; width: 120px">Lapp Engineering AG</td>
-                    <td style="width: 150px">T +41 41 748 23 23</td>
-                    <td style="width: 40px; text-align: right">EUR</td>
-                    <td style="width: 175px">CH09 0027 3273 3288 4060 A</td>
-                    <td style="width: 75px; text-align: right">CH UID</td>
+                    <td style="width: 155px">T +41 41 748 23 23</td>
+                    <td style="width: 35px; text-align: left">EUR</td>
+                    <td style="width: 179px">CH09 0027 3273 3288 4060 A</td>
+                    <td style="width: 71px; text-align: left">CH UID</td>
                     <td style="width: 115px ">CHE-111.977.684</td>
                 </tr>
                 <tr>
                     <td>Hinterbergstrasse 15</td>
                     <td>info@lappengineering.com</td>
-                    <td style="text-align: right">CHF</td>
+                    <td style="text-align: left">CHF</td>
                     <td>CH83 0027 3273 3288 4001 J</td>
-                    <td style="text-align: right">EORI - Nr.</td>
+                    <td style="text-align: left">EORI - Nr.</td>
                     <td>DE926469362669179</td>
                 </tr>
                 <tr>
                     <td>CH-6330 Cham</td>
                     <td>www.lappengineering.com</td>
-                    <td style="text-align: right">BIC</td>
+                    <td style="text-align: left">BIC</td>
                     <td>UBSWCHZH80A</td>
-                    <td style="text-align: right">Clearing-Nr.</td>
+                    <td style="text-align: left">Clearing-Nr.</td>
                     <td>4835</td>
                 </tr>
             </table>
@@ -44,34 +44,34 @@
             <table id="footer" style="border-top-color:#F68113; border-top-width: 2px;">
                 <tr>
                     <td style="padding-top:7px; width: 120px">XINOMER AG</td>
-                    <td style="width: 150px">T + 41 41 552 48 00</td>
-                    <td style="width: 40px; text-align: right">EUR</td>
-                    <td style="width: 200px">CH09 8080 8003 5829 2832 4</td>
-                    <td style="width: 60px; text-align: right">CH UID</td>
+                    <td style="width: 156px">T + 41 41 552 48 00</td>
+                    <td style="width: 34px; text-align: left">EUR</td>
+                    <td style="width: 203px">CH09 8080 8003 5829 2832 4</td>
+                    <td style="width: 57px; text-align: left">CH UID</td>
                     <td style="width: 105px ">CHE-392.238.657</td>
                 </tr>
                 <tr>
                     <td>Hinterbergstrasse 15</td>
                     <td>F + 41 41 552 48 01</td>
-                    <td style="text-align: right">CHF</td>
+                    <td style="text-align: left">CHF</td>
                     <td>CH64 8080 8009 6920 6988 1</td>
-                    <td style="text-align: right">DE UID</td>
+                    <td style="text-align: left">DE UID</td>
                     <td>DE353683580</td>
                 </tr>
                 <tr>
                     <td>6330 Cham</td>
                     <td>info@xinomer.ch</td>
-                    <td style="text-align: right">BIC</td>
+                    <td style="text-align: left">BIC</td>
                     <td>RAIFCH22XXX1</td>
-                    <td style="text-align: right">FR UID</td>
+                    <td style="text-align: left">FR UID</td>
                     <td>FR03980163075</td>
                 </tr>
                 <tr>
                     <td>Schweiz</td>
                     <td>www.xinomer.ch</td>
-                    <td style="text-align: right">BC</td>
+                    <td style="text-align: left">BC</td>
                     <td>80808</td>
-                    <td style="text-align: right">EORI-Nr.</td>
+                    <td style="text-align: left">EORI-Nr.</td>
                     <td>FRCH980163075</td>
                 </tr>
             </table>
