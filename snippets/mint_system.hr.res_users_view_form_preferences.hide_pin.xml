@@ -1,3 +1,0 @@
-<data priority="50" type="form" model="res.users">
-    <xpath expr="//group[@name='other_preferences']/field[@name='pin']" position="replace"/>
-</data>

@@ -166,19 +166,24 @@ Source: [snippets/mint_system.hr.plan_wizard.plan_permission.xml](https://github
 
 ## Res Users View Form Preferences
 
-### Hide Pin
+### Hide Restricted Fields
 
-ID: `mint_system.hr.res_users_view_form_preferences.hide_pin`
+ID: `mint_system.hr.res_users_view_form_preferences.hide_restricted_fields`
 
 Inherit ID: `hr.res_users_view_form_preferences`
 
 ```xml
 <data priority="50" type="form" model="res.users">
-    <xpath expr="//group[@name='other_preferences']/field[@name='pin']" position="replace"/>
+    <xpath expr="//group[@name='other_preferences']/field[@name='pin']" position="attributes">
+        <attribute name="groups">hr.group_hr_user</attribute>
+    </xpath>
+    <xpath expr="//page[@name='private_information']" position="attributes">
+        <attribute name="groups">hr.group_hr_user</attribute>
+    </xpath>
 </data>
 
 ```
-Source: [snippets/mint_system.hr.res_users_view_form_preferences.hide_pin.xml](https://github.com/Mint-System/Odoo-Build/tree/main/snippets/mint_system.hr.res_users_view_form_preferences.hide_pin.xml)
+Source: [snippets/mint_system.hr.res_users_view_form_preferences.hide_restricted_fields.xml](https://github.com/Mint-System/Odoo-Build/tree/main/snippets/mint_system.hr.res_users_view_form_preferences.hide_restricted_fields.xml)
 
 ## Res Users View Form Profile
 
