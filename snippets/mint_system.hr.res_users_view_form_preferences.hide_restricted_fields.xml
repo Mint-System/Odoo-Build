@@ -1,0 +1,8 @@
+<data priority="50" type="form" model="res.users">
+    <xpath expr="//group[@name='other_preferences']/field[@name='pin']" position="attributes">
+        <attribute name="groups">hr.group_hr_user</attribute>
+    </xpath>
+    <xpath expr="//page[@name='private_information']" position="attributes">
+        <attribute name="groups">hr.group_hr_user</attribute>
+    </xpath>
+</data>
