@@ -103,8 +103,10 @@ Available generators:
 - `generate-module-security` - add security rules
 - `generate-module-wizard` - add a wizard
 - `generate-module-report` - add a report
-- `generate-module-docs` - generate/update module README
+- `generate-module-docs` - generate/update module README (overwrites `readme/DESCRIPTION.md`; confirm with the author first)
 - `generate-module-translation` - generate/update translations
+
+Never update `readme/DESCRIPTION.md`, `readme/USAGE.md`, the generated `README.rst` or `static/description/index.html` without explicit confirmation by the author.
 
 Example:
 
