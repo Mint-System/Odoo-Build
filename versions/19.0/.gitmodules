@@ -165,3 +165,8 @@
 	url = git@github.com:OCA/project.git
 	branch = 19.0
 	commit = bbb57470f3e68b8dc911c5fc6e6c205863a5df92
+[submodule "addons/helpdesk"]
+	path = addons/helpdesk
+	url = git@github.com:Mint-System/Odoo-Apps-helpdesk
+	branch = 19.0
+	commit = HEAD
