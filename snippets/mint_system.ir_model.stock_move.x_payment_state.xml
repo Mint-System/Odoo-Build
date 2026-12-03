@@ -9,9 +9,8 @@
         <field name="readonly" eval="True"/>
         <field name="copied" eval="False"/>
         <field name="ttype">char</field>
-        <field name="depends">sale_line_id,sale_line_id.invoice_lines,sale_line_id,sale_line_id.invoice_lines.move_id.payment_state</field>
-        <field name="compute">
-state_labels = {
+        <field name="depends">sale_line_id,sale_line_id.invoice_lines.move_id.payment_state</field>
+        <field name="compute">state_labels = {
     'not_paid': 'Nicht bezahlt',
     'in_payment': 'In Zahlung',
     'paid': 'Bezahlt',
@@ -21,16 +20,14 @@ state_labels = {
     'invoicing_legacy': 'Altes Abrechnungssystem',
 }
 for rec in self:
-    if not rec.sale_line_id and self.picking_id.backorder_id:
-      rec['x_payment_state'] = 'Nicht definiert (Lieferrückstand)'
-    elif rec.sale_line_id and not rec.sale_line_id.invoice_lines:
-      rec['x_payment_state'] = 'Nicht bezahlt'
-    elif rec.sale_line_id and rec.sale_line_id.invoice_lines:
-      move_id = rec.sale_line_id.invoice_lines.move_id[0]
-    #   raise UserError(move_id.payment_state)
-      rec['x_payment_state'] = state_labels[move_id.payment_state]
+    if not rec.sale_line_id and rec.picking_id.backorder_id:
+        rec['x_payment_state'] = 'Nicht definiert (Lieferrückstand)'
+    elif not rec.sale_line_id:
+        rec['x_payment_state'] = 'Nicht definiert'
+    elif not rec.sale_line_id.invoice_lines:
+        rec['x_payment_state'] = 'Nicht bezahlt'
     else:
-      rec['x_payment_state'] = 'Nicht definiert'
-        </field>
+        invoice = rec.sale_line_id.invoice_lines.move_id.filtered(lambda m: m.move_type == 'out_invoice')[:1]
+        rec['x_payment_state'] = state_labels.get(invoice.payment_state, 'Nicht definiert')</field>
     </record>
 </odoo>
