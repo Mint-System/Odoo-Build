@@ -19,7 +19,7 @@
 	path = addons/server_tools
 	url = git@github.com:Mint-System/Odoo-Apps-Server-Tools.git
 	branch = 17.0
-	commit = be86eec9558977bf856841ffd6f7485b406b03e3
+	commit = 302cd95beb1bb739b2d817a95e09a8d056b9bf96
 [submodule "addons/project"]
 	path = addons/project
 	url = git@github.com:Mint-System/Odoo-Apps-Project.git
