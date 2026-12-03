@@ -175,3 +175,8 @@
 	url = git@github.com:Mint-System/Odoo-Apps-Social.git
 	branch = 17.0
 	commit = 9c4f7513ce8101698de8f387f9ab327607f1680b
+[submodule "addons/helpdesk"]
+	path = addons/helpdesk
+	url = git@github.com:Mint-System/Odoo-Apps-Helpdesk.git
+	branch = 17.0
+	commit = 340b1721897ad217bf862114a0469e34f1012cdd
