@@ -1589,7 +1589,10 @@ generate-module-docs() {
     envsubst < templates/module/readme/CONTRIBUTORS.md > "$module_path/readme/CONTRIBUTORS.md"
 
     echo 'Copy icon.png'
-    cp templates/module/static/description/icon.png "$module_path/static/description/icon.png"
+    if [[ ! -f "$module_path/static/description/icon.png" ]]; then
+        mkdir -p "$module_path/static/description"
+        cp templates/module/static/description/icon.png "$module_path/static/description/icon.png"
+    fi
 
     echo 'Copy LICENSE'
     cp templates/module/LICENSE "$module_path/"
