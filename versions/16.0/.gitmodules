@@ -187,7 +187,7 @@
 	path = addons/sale_workflow
 	url = git@github.com:Mint-System/Odoo-Apps-Sale-Workflow.git
 	branch = 16.0
-	commit = a1f58fc4ea2ee39451cf0f7e97ccb2deddb2d7e8
+	commit = 2c56a90fda9344008205f900890255c02f6369bd
 [submodule "oca/credit-control"]
 	path = oca/credit-control
 	url = git@github.com:OCA/credit-control.git
@@ -350,3 +350,8 @@
 	url = git@github.com:OCA/survey.git
 	branch = 16.0
 	commit = f4f9b2246702612605752231494ad0cbe9e5389e
+[submodule "addons/sale_reporting"]
+	path = addons/sale_reporting
+	url = git@github.com:Mint-System/Odoo-Apps-sale_reporting
+	branch = 16.0
+	commit = 5be5af5c76f6f5c90d32e4c63d741ca08b889147
