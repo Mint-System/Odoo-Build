@@ -280,3 +280,8 @@
 	url = git@github.com:Mint-System/Odoo-Apps-Helpdesk
 	branch = 18.0
 	commit = cd1eac743f50aad079e7e8f5558162b28563c1eb
+[submodule "addons/server_auth"]
+	path = addons/server_auth
+	url = git@github.com:Mint-System/Odoo-Apps-Server-Auth
+	branch = 18.0
+	commit = 70cc27a934d06effa5d13ce4802468b2a3d967ef
