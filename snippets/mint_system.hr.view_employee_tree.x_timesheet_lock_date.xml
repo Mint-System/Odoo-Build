@@ -1,0 +1,5 @@
+<data priority="50">
+    <xpath expr="//field[@name='country_id']" position="after">
+        <field name="x_timesheet_lock_date" optional="hide" groups="hr.group_hr_user"/>
+    </xpath>
+</data>

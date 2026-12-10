@@ -1,0 +1,5 @@
+<data priority="50">
+    <xpath expr="//page[@name='work_information']//field[@name='work_location_id']" position="after">
+        <field name="x_timesheet_lock_date" groups="hr.group_hr_user"/>
+    </xpath>
+</data>
