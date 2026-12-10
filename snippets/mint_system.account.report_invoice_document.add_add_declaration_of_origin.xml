@@ -1,0 +1,44 @@
+<data priority="50">
+    <xpath expr="//div[@name='comment']" position="replace">
+        <div style="margin-top: 50px">
+            <div>
+                <!-- fill the authorized exporter number here -->
+                <t t-set="authorized_exporter_number" t-value="str(9563)"/>
+                <t t-if="not is_html_empty(o.narration)" name="narration">
+                    <span t-field="o.narration"/>
+                </t>
+                <!-- Type A DE -->
+                <t t-if="o.partner_id.country_id.code in ['DE', 'AT']">
+                    <br/>
+                    <span>Der Ausführer (Bewilligungs-Nr. <t t-out="authorized_exporter_number"/>) der Waren, auf die sich dieses Handelspapier bezieht, erklärt, dass diese Waren, soweit nicht anders angegeben, präferenzbegünstigte (siehe Ursprungsland pro Position) Ursprungswaren sind.</span>
+                </t>
+                <!-- Type A EN -->
+                <t t-elif="o.partner_id.country_id.code in ['BE', 'CZ', 'DK', 'ES', 'FI', 'FR', 'GB', 'GR', 'HR', 'IE', 'IT', 'LU', 'LV', 'NL', 'PL', 'PT', 'RO', 'RS', 'SE', 'SI', 'TR']">
+                    <br/>
+                    <span>The exporter of the products covered by this document (customs authorization no. <t t-out="authorized_exporter_number"/>) declares that, except where otherwise clearly indicated, these products are of (see position 'Country of Origin') preferential origin.</span>
+                </t>
+                <!-- Type B CN -->
+                <t t-if="o.partner_id.country_id.code == 'CN'">
+                    <t t-set="code_date" t-value="o.invoice_date and o.invoice_date.strftime('%Y%m%d') or ''"/>
+                    <t t-set="code_name" t-value="''.join(c for c in o.name if c.isdigit()).zfill(10)"/>
+                    <br/>
+                    <span>Serial-No: <t t-out="authorized_exporter_number.zfill(5) + code_date + code_name"/></span>
+                    <br/>
+                    <span>The exporter of the products covered by this document (registration No. <t t-out="authorized_exporter_number.zfill(5)"/>) declares that, except where otherwise clearly indicated, these products are of CH preferential origin according to the China-Switzerland FTA. This exporter is legally responsible for the truthfulness and authenticity of what is declared above.</span>
+                    <br/>
+                    <span>Sempach Station, Datum: <t t-out="o.invoice_date.strftime('%d.%m.%Y')"/></span>
+                </t>
+                <!-- Type D EN -->
+                <t t-elif="o.partner_id.country_id.code in ['KR', 'PE']">
+                    <br/>
+                    <span>The exporter of the products covered by this document (customs authorization no. <t t-out="authorized_exporter_number"/>) declares that, except where otherwise clearly indicated, these products are of (see position 'Country of Origin') preferential origin.</span>
+                </t>
+                <!-- Type E JP -->
+                <t t-elif="o.partner_id.country_id.code in ['JP']">
+                    <br/>
+                    <span>The exporter of the products covered by this document (Authorization No. <t t-out="authorized_exporter_number"/>) declares that, except where otherwise clearly indicated, these products are of (see position 'Country of Origin') preferential origin.</span>
+                </t>
+            </div>
+        </div>
+    </xpath>
+</data>
