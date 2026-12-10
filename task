@@ -276,8 +276,8 @@ DB_NAME=${DB_NAME:="$ODOO_VERSION"}
 WITHOUT_DEMO=${WITHOUT_DEMO:=False}
 ODOO_LANGUAGE=${ODOO_LANGUAGE:=de_CH}
 ODOO_PORT=${ODOO_PORT:=8069}
-NGINX_PORT=${NGINX_PORT:=8080}
-JPYTER_LAB_PORT=${JPYTER_LAB_PORT:=8888}
+NGINX_PORT=${NGINX_PORT:=8070}
+JUPYTER_LAB_PORT=${JUPYTER_LAB_PORT:=8889}
 WORKERS=${WORKERS:=0}
 POSTGRES_IMAGE=${POSTGRES_IMAGE:=postgres:16-alpine}
 POSTGRES_PORT=${POSTGRES_PORT:=5432}
@@ -2434,8 +2434,8 @@ start() {
     if [[ "$1" =~ "odoo-nginx" ]]; then
         set-addons-path
         echo "Start Odoo container ${CONTAINER_REGISTRY}/${CONTAINER_TAG} with nginx proxy."
-        echo 'Open http://localhost:8080 url in your browser.'
-        open-url "http://localhost:8080"
+        echo "Open http://localhost:$NGINX_PORT url in your browser."
+        open-url "http://localhost:$NGINX_PORT"
         $COMPOSE_COMMAND up -d odoo
     fi
 }
@@ -3164,7 +3164,7 @@ start-odoo-jupyter() {
         database="$DB_NAME"
     fi
     local token="odoo"
-    ./bin/start-odoo-jupyter "$1" "$database" "$token"
+    ./bin/start-odoo-jupyter --port "$JUPYTER_LAB_PORT" "$1" "$database" "$token"
 }
 
 exec-odoo-jupyter() {

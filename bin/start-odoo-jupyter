@@ -29,6 +29,12 @@ def main() -> None:
         nargs="?",
         default=None,
     )
+    parser.add_argument(
+        "--port",
+        type=int,
+        default=int(os.environ.get("JUPYTER_LAB_PORT", "8889")),
+        help="Jupyter Lab port (default: $JUPYTER_LAB_PORT or 8889)",
+    )
     args = parser.parse_args()
 
     notebook_dir = Path(args.path).resolve()
@@ -62,7 +68,7 @@ def main() -> None:
         f"--ServerApp.root_dir={notebook_dir}",
         f"--ServerApp.token={token}",
         # "--ServerApp.open_browser=False",
-        "--ServerApp.port=8888",
+        f"--ServerApp.port={args.port}",
     ]
 
     subprocess.run(cmd, env=env)
