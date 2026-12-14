@@ -1,0 +1,5 @@
+<data priority="50">
+    <xpath expr="//field[@name='email_cc']" position="after">
+	    <field name="ticket_ref" string="Ticket Nummer"/>
+    </xpath>
+</data>

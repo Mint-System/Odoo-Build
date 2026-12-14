@@ -29,7 +29,7 @@
 
       </style>
     </xpath>
-    <xpath expr="//span[@t-out='current_subtotal']/../.." position="attributes">
+    <xpath expr="//span[@t-out='section_subtotal']/.." position="attributes">
         <attribute name="class" separator=" " add="border-solid-black"/>
     </xpath>
 </data>

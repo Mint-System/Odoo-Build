@@ -1,5 +1,7 @@
-<data priority="50">
-    <xpath expr="//h2" position="attributes">
-        <attribute name="style">padding-top: 5rem</attribute>
+<data inherit_id="account.report_invoice_document" priority="50">
+
+    <xpath expr="//t[@t-set='layout_document_title']/t[1]" position="before">
+        <span class="d-block" style="padding-top: 5rem"/>
     </xpath>
+
 </data>
