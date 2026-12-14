@@ -1,17 +1,17 @@
 ---
-commit_ref:
+commit_ref: 7a9beb70edaebc1f8db38e1e1a615a06f07dd539
 title: "Fix shallow checkout of Odoo repo"
 author: "Janik von Rotz <login@janikvonrotz.ch>"
-session_id:
+session_id: 01a27423-1fac-7798-8b14-9a28b6042222
 action: execute
-state: draft
-date_completed: YYYY-MM-DD
-harness:
-provider:
-model:
-sandbox:
-input_tokens:
-output_tokens:
+state: completed
+date_completed: 2026-12-14
+harness: pi
+provider: mistral
+model: deepseek-v4-1-flash-1017
+sandbox: none
+input_tokens: 138525
+output_tokens: 28111
 ---
 
 # Fix shallow checkout of Odoo repo
@@ -48,14 +48,21 @@ To get started I want you to run the `checkout` command and see if the checked o
 
 ### Checkout Revision
 
+Here are details of the command erros:
 
 ```bash
-[main][~/Odoo-Build]$ t checkout-revision 20.0.20261123
-Update revision var in .env file.
-Load refs for revision: 20.0.20261123
+task checkout-revision 20.0.20261123
+Export env vars of revisions/20.0.20261123
+Update commit ref in .gitmodules
+Set commit for odoo: 530bc2789e2f5df794cc30f6daa50624db65e5c0
+Set commit for enterprise: f7de3c44d49b00d3545d1e806e43fdf045a7a78f
 Checkout Odoo git repos...
 fatal: unable to read tree (530bc2789e2f5df794cc30f6daa50624db65e5c0)
 ```
+
+The `load-revision` command works fine.
+
+When I try to resolve / update the `odoo` repo I end up in broken state:
 
 ```bash
 [20.0][~/Odoo-Build/odoo]$ git pull
@@ -416,9 +423,43 @@ Could not apply e10cefc4c990... # 5.0.0
 *[8ab7ffd7fb5f][~/Odoo-Build/odoo]
 ```
 
+Please check how the local branch is actually tracked. It should not reassigned to a commit.
 
 ## Worklog
 
-@Clanker Add a summary here once the task has been completed.
+Root cause was the shared `git-folder` helpers, not the Odoo `task` alone.
+
+- `checkout-git-folder` ran `git switch <branch> && git reset --hard <commit>`, so the local `20.0`
+branch was grafted onto the pinned commit (`[ahead 212531, behind 1]`). The next
+`pull-git-folder` forced `origin/20.0` and started a rebase of `5.0.0`, producing the
+`CONFLICT (add/add)` state. Pinned folders are now checked out **detached** and never get a
+branch moved.
+- `checkout-revision` called bare `git -C odoo checkout <sha>`, which fails on a shallow clone
+with `fatal: unable to read tree`. A new `bin/fetch-git-commit` provides `_has-commit`,
+`_fetch-commit` (fetch by sha, then deepen, then unshallow) and `_checkout-commit`, used by both
+`checkout-revision`/`create-revision` and `checkout-git-folder`.
+- `switch-git-folder` now always sets `branch.<name>.remote/merge`, so `git pull` has an upstream.
+- `pull-git-folder` skips detached folders and branches without upstream instead of pulling into them.
+- `clone-git-folder` passes `--branch` for shallow clones too (it cloned the default branch before).
+- `save-git-folder` resolves `HEAD^{commit}` so `.gitmodules` gets a hash.
+
+Verified: fresh shallow clone checkout of a pinned older commit succeeds; switch + pull results in
+`0 0` divergence and no rebase; `task checkout 20.0` and `task checkout-revision 20.0.20261123`
+both land on the exact refs. `save-version` writes real hashes.
+
+Files: `~/taskfile.build/bin/{checkout-git-folder,clone-git-folder,pull-git-folder,save-git-folder,switch-git-folder,list-git-folder}`,
+new `~/taskfile.build/bin/fetch-git-commit`, `~/taskfile.build/docs/library.md`, `task`, `CHANGELOG.md`.
+
+Follow-up during review: `list-git-folder` printed `detached` for every pinned folder. It now reports
+the tracked branch name (`.gitmodules` branch, else the first branch containing HEAD). `pull-git-folder`
+still skips detached folders with `Switch to <branch> first`, so the workflow is
+`checkout` → `switch-git-folder` → `pull-git-folder` → `save-version` → `checkout`.
+
+Note: `revisions/20.0` still contains `ODOO_REF=20.0` (a branch name, not a commit). `task checkout`
+uses that file, so `.gitmodules` briefly ended up with `commit = 20.0`. Untouched intentionally —
+the revision files are yours to decide on.
+
+Known open issue: the `Test Project` CI job cannot clone `odoo/enterprise` because the workflow has no
+SSH credentials. Separate from this task.
 
 @Clanker If author confirms results set frontmatter state to completed, otherwise to aborted. Update date, harness, sandbox, provider and model. If you have access to session info update token count. Finally, update the changelog with the most important changes.
