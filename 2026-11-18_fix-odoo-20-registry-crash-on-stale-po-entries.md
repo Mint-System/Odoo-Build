@@ -4,7 +4,7 @@ title: "Fix Odoo 20 registry crash on stale po entries"
 author: "Janik von Rotz <login@janikvonrotz.ch>"
 session_id:
 action: execute
-state: draft
+state: cancelled
 date_completed: YYYY-MM-DD
 harness:
 provider:
