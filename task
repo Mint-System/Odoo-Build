@@ -896,7 +896,7 @@ load-revision() {
         echo "ODOO_REVISION=${ODOO_REVISION}" >> .env
     fi
 
-    echo "Load refs for revision: $ODOO_REVISION"
+    echo "Export env vars of revisions/$ODOO_REVISION"
     export $(cat "revisions/$ODOO_REVISION" | sed 's/#.*//g' | xargs)
 }
 
