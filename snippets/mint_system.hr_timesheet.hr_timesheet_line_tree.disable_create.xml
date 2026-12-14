@@ -1,0 +1,11 @@
+<data priority="50">
+    <xpath expr="//field[@name='task_id']" position="attributes">
+        <attribute name="options">{'no_create': True, 'no_create_edit': True}</attribute>
+    </xpath>
+    <xpath expr="//field[@name='project_id']" position="attributes">
+        <attribute name="options">{'no_create': True, 'no_create_edit': True, 'no_open': True}</attribute>
+    </xpath>
+    <xpath expr="//field[@name='partner_id']" position="attributes">
+        <attribute name="options">{'no_create': True, 'no_create_edit': True}</attribute>
+    </xpath>
+</data>
