@@ -260,9 +260,8 @@ help() {
 
 _get-odoo-revision() {
     local commit
-    commit=$(git config -f .gitmodules --get submodule.odoo.commit 2>/dev/null)
+    commit=$(git config -f .gitmodules --get submodule.odoo.commit 2>/dev/null) || true
     if [[ -z "$commit" ]]; then
-        echo 'No odoo commit in .gitmodules, ODOO_REVISION stays unset.' >&2
         return 0
     fi
 
@@ -272,7 +271,6 @@ _get-odoo-revision() {
         revision=$(grep -l "^ODOO_REF=$commit$" revisions/* 2>/dev/null | sort | tail -n1) || true
     fi
     if [[ -z "$revision" ]]; then
-        echo "No revision for odoo commit $commit, ODOO_REVISION stays unset." >&2
         return 0
     fi
 
