@@ -35,7 +35,8 @@ jobs:
 
           ssh-agent -a "$HOME/.ssh/agent.sock" > /dev/null
           echo "SSH_AUTH_SOCK=$HOME/.ssh/agent.sock" >> "$GITHUB_ENV"
-          SSH_AUTH_SOCK="$HOME/.ssh/agent.sock" ssh-add "$HOME/.ssh/id_ed25519"
+          export SSH_AUTH_SOCK="$HOME/.ssh/agent.sock"
+          ssh-add "$HOME/.ssh/id_ed25519"
           ssh-add -l
       - uses: actions/setup-python@v5
         with:
