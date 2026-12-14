@@ -946,9 +946,10 @@ checkout-revision() {
     load-revision "$ODOO_REVISION"
 
     echo 'Checkout Odoo git repos...'
-    git -C odoo checkout $ODOO_REF
-    git -C enterprise checkout $ODOO_ENTERPRISE_REF
-    git -C themes checkout $ODOO_THEME_REF
+    # Pinned commits live outside the shallow graft, so the ref is fetched before checkout.
+    _checkout-commit odoo "$ODOO_REF" "$ODOO_VERSION"
+    _checkout-commit enterprise "$ODOO_ENTERPRISE_REF" "$ODOO_VERSION"
+    _checkout-commit themes "$ODOO_THEME_REF" "$ODOO_VERSION"
 }
 
 # Internal helper, not a command.
@@ -1005,9 +1006,9 @@ create-revision() {
     enterprise_ref=$(_fetch-ref-by-date enterprise "$ODOO_VERSION" "$before_date")
     theme_ref=$(_fetch-ref-by-date themes "$ODOO_VERSION" "$before_date")
 
-    git -C odoo checkout "$ref"
-    git -C enterprise checkout "$enterprise_ref"
-    git -C themes checkout "$theme_ref"
+    _checkout-commit odoo "$ref" "$ODOO_VERSION"
+    _checkout-commit enterprise "$enterprise_ref" "$ODOO_VERSION"
+    _checkout-commit themes "$theme_ref" "$ODOO_VERSION"
 
     echo -e "\nCreate revision: $revision"
     export ODOO_REVISION=$revision

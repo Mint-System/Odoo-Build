@@ -37,6 +37,12 @@ All notable changes to this project will be documented in this file. The format 
 
 ### Fixed
 
+- Fixed `checkout-revision` and `create-revision` failing with `fatal: unable to read tree` on shallow clones: pinned commits are now fetched and checked out through a shared `_checkout-commit` helper.
+- Fixed `checkout-git-folder` moving the local branch onto the pinned commit, which grafted history, showed `ahead 212531` and turned `pull-git-folder` into a conflicting rebase. Pinned commits are now checked out detached.
+- Fixed `pull-git-folder` pulling into a detached HEAD or a branch without upstream; such folders are skipped with a warning.
+- Fixed `switch-git-folder` not configuring the upstream for existing local branches, which left `git pull` without tracking information.
+- Fixed `clone-git-folder` ignoring the `.gitmodules` branch for shallow clones and cloning the remote default branch instead.
+- Fixed `save-git-folder` writing `HEAD` instead of a resolved commit hash.
 - Fixed `load-revision` not updating the `commit` of the `odoo` and `enterprise` submodules in `.gitmodules`: `ODOO_REF` and `ODOO_ENTERPRISE_REF` now overwrite the existing commit refs.
 - Removed `ODOO_REVISION` from `.env` and `.env.template`: the active revision is now derived from the `odoo` commit in `.gitmodules` by looking up the matching file in `revisions/`.
 - Fixed every command aborting on a fresh clone where `.gitmodules` is absent: the lookup now tolerates the failing `git config` under `set -e`.
