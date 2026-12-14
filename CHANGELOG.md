@@ -37,6 +37,8 @@ All notable changes to this project will be documented in this file. The format 
 
 ### Fixed
 
+- Fixed `load-revision` not updating the `commit` of the `odoo` and `enterprise` submodules in `.gitmodules`: `ODOO_REF` and `ODOO_ENTERPRISE_REF` now overwrite the existing commit refs, branch refs are resolved to the `origin` branch commit, and unresolvable refs keep the pinned commit instead of writing a symbolic ref.
+- `load-revision` now exits on a missing revision file before changing `.env` or `.gitmodules`.
 - Fixed `build-odoo` failing with `invalid tag "mintsystem/odoo:": invalid reference format` on every revision: sourcing `.env` was moved below the static env vars, so `ODOO_VERSION` was derived from an empty `ODOO_REVISION`. `.env` is now sourced before `ODOO_VERSION` is computed, `build-odoo` derives `ODOO_VERSION` from the revision file and exits on a missing revision or unsupported version.
 - Fixed `commit-and-push-revision` tagging `HEAD` when the revision file was never written or committed, which silently moved multiple version tags onto the same commit. The command now exits when the revision file is missing or untracked.
 - Fixed `versions/19.0/.gitmodules` pointing `addons/account_financial_reporting` at the non-existent repo `Mint-System/Odoo-Apps-account_financial_reporting`; it now uses `Mint-System/Odoo-Apps-Account-Financial-Reporting.git` like the other versions.

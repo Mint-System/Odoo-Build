@@ -258,7 +258,28 @@ help() {
 
 # Updateable env vars
 
-# Source .env first, because ODOO_VERSION is derived from ODOO_REVISION below.
+_get-odoo-revision() {
+    local commit
+    commit=$(git config -f .gitmodules --get submodule.odoo.commit 2>/dev/null)
+    if [[ -z "$commit" ]]; then
+        echo 'No odoo commit in .gitmodules, ODOO_REVISION stays unset.' >&2
+        return 0
+    fi
+
+    local revision
+    revision=$(grep -l "^ODOO_REVISION=$commit$" revisions/* 2>/dev/null) || true
+    if [[ -z "$revision" ]]; then
+        revision=$(grep -l "^ODOO_REF=$commit$" revisions/* 2>/dev/null | sort | tail -n1) || true
+    fi
+    if [[ -z "$revision" ]]; then
+        echo "No revision for odoo commit $commit, ODOO_REVISION stays unset." >&2
+        return 0
+    fi
+
+    source "$revision"
+    export ODOO_REVISION
+}
+
 if [[ -f ".env" ]]; then
     # shellcheck source=/dev/null
     source ".env"
@@ -268,6 +289,7 @@ fi
 
 ODOO_RC="odoo.conf"
 export PYTHONPATH="$PWD/odoo" # Required so upgrade-util does not overwrite the odoo namespace
+_get-odoo-revision
 ODOO_VERSION=$(echo "$ODOO_REVISION" | cut -d'.' -f1-2)
 CONTAINER_CONFIG="$HOME/.docker/$CONTAINER_REGISTRY"
 
@@ -384,9 +406,15 @@ build-odoo() {
         exit 1
     fi
 
-    odoo_date=$(echo "$ODOO_REVISION" | cut -d'.' -f3-)
     source "revisions/$ODOO_REVISION"
     ODOO_VERSION=$(echo "$ODOO_REVISION" | cut -d'.' -f1-2)
+    # Branch revisions (e.g. 20.0) carry no date, so the tag falls back to the branch.
+    local odoo_date
+    if [[ "$ODOO_REVISION" == *.*.* ]]; then
+        odoo_date=$(echo "$ODOO_REVISION" | cut -d'.' -f3-)
+    else
+        odoo_date="$ODOO_VERSION"
+    fi
     manifest_file="images/odoo/Dockerfile"
     container_tag="odoo:$ODOO_VERSION"
     container_revision_tag="odoo:$ODOO_REVISION"
@@ -889,15 +917,27 @@ load-revision() {
         ODOO_REVISION=$(basename "$1")
     fi
 
-    echo 'Update revision var in .env file.'
-    if grep -q "ODOO_REVISION" .env; then
-        sed -i -e "s/^ODOO_REVISION=.*/ODOO_REVISION=${ODOO_REVISION}/" .env
-    else
-        echo "ODOO_REVISION=${ODOO_REVISION}" >> .env
+    # Refuse early, the update below must not run with env vars of a previous revision.
+    if [[ -z "$ODOO_REVISION" || ! -f "revisions/$ODOO_REVISION" ]]; then
+        echo "Revision file 'revisions/$ODOO_REVISION' is missing."
+        exit 1
     fi
 
     echo "Export env vars of revisions/$ODOO_REVISION"
     export $(cat "revisions/$ODOO_REVISION" | sed 's/#.*//g' | xargs)
+
+    echo 'Update commit ref in .gitmodules'
+    _set-submodule-commit odoo "$ODOO_REF"
+    _set-submodule-commit enterprise "$ODOO_ENTERPRISE_REF"
+}
+
+# Internal helper, not a command. Writes the revision ref as commit of the submodule in .gitmodules.
+_set-submodule-commit() {
+    local path="$1"
+    local ref="$2"
+
+    git config -f .gitmodules submodule."$path".commit "$ref"
+    echo "Set commit for $path: $ref"
 }
 
 checkout-revision() {

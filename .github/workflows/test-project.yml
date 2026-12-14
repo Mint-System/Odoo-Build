@@ -16,13 +16,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Checkout Odoo version
+        run: ./task checkout 18.0
       - name: Install uv
         uses: astral-sh/setup-uv@v6
       - name: Run task install
         run: ./task install
-        env:
-          ODOO_REVISION: "18.0"
       - name: Run task test-project
         run: ./task test-project
-        env:
-          ODOO_REVISION: "18.0"
