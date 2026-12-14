@@ -43,6 +43,7 @@ All notable changes to this project will be documented in this file. The format 
 - Fixed `switch-git-folder` not configuring the upstream for existing local branches, which left `git pull` without tracking information.
 - Fixed `clone-git-folder` ignoring the `.gitmodules` branch for shallow clones and cloning the remote default branch instead.
 - Fixed `save-git-folder` writing `HEAD` instead of a resolved commit hash.
+- Fixed `list-git-folder` showing `detached` for pinned folders; it now reports the tracked branch name.
 - Fixed `load-revision` not updating the `commit` of the `odoo` and `enterprise` submodules in `.gitmodules`: `ODOO_REF` and `ODOO_ENTERPRISE_REF` now overwrite the existing commit refs.
 - Removed `ODOO_REVISION` from `.env` and `.env.template`: the active revision is now derived from the `odoo` commit in `.gitmodules` by looking up the matching file in `revisions/`.
 - Fixed every command aborting on a fresh clone where `.gitmodules` is absent: the lookup now tolerates the failing `git config` under `set -e`.
