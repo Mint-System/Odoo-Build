@@ -42,15 +42,10 @@ task commit-and-push-revision
 All repos in `.gitmodules` are updated in three steps: switch to the branch, pull it and store the
 resulting commits in `versions/$ODOO_VERSION`.
 
- Repos checked out by commit keep their detached `HEAD`. Switch every repo to the branch.
+Switch every repo to the branch and pull it.
 
 ```bash
 ./task switch-git-folder $ODOO_VERSION .
-```
-
-Pull the branch.
-
-```bash
 ./task pull-git-folder $ODOO_VERSION .
 ```
 
@@ -60,9 +55,19 @@ Write the current commit of every repo to `.gitmodules` and copy it to `versions
 ./task save-version
 ```
 
-Run `./task checkout $ODOO_VERSION` to return to the pinned commits.
+`task checkout $ODOO_VERSION` switches all repos to the branch and does not pin a commit, so it can run
+before or after this sequence.
 
 Commit the updated `versions/$ODOO_VERSION/.gitmodules`.
+
+### Why `.gitmodules` needs the commit
+
+The `branch` alone is not enough. `task download-git-folder` reads `commit` and downloads
+`archive/<commit>.tar.gz`, there is no fallback to the branch. `checkout-git-folder` and
+`bin/update-modules-doc` read it as well.
+
+Because `save-version` writes the commit of the working tree, the recorded commit is whatever the repos
+were on when it ran. Run it after pulling, not before.
 
 ## Update repo template from OCA repo template
 

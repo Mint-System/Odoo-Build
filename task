@@ -377,11 +377,8 @@ checkout() {
     echo "Clone git folders"
     clone-git-folder .
 
-    # Attach the version branch first, so the pinned commit below is placed on that branch.
+    echo "Switch git folders to branch $ODOO_VERSION"
     switch-git-folder "$ODOO_VERSION" . || log-warning 'Some git folders could not be switched.'
-
-    echo "Checkout selected commit in git folders"
-    checkout-git-folder "$ODOO_VERSION" . || log-warning 'Some git folders could not be checked out.'
 
     # List git folders
     list-git-folder .
@@ -2937,6 +2934,12 @@ load-version() {
 }
 
 save-version() {
+    # An unset version would copy to 'versions/' instead of 'versions/<version>'.
+    if [[ -z "$ODOO_VERSION" ]]; then
+        echo 'ODOO_VERSION is empty. Run task checkout <version> first.'
+        return 1
+    fi
+
     save-git-folder .
 
     echo "Copy .gitmodules and .python-version to 'versions/$ODOO_VERSION'"

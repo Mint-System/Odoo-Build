@@ -159,7 +159,7 @@
 	path = addons/hr
 	url = git@github.com:Mint-System/Odoo-Apps-HR.git
 	branch = 19.0
-	commit = 72b2ea950e5b5feafd0597811d2aa561e8aaf606
+	commit = 31707001877ffdcc4e3205cda3a5a27b8831eeed
 [submodule "oca/project"]
 	path = oca/project
 	url = git@github.com:OCA/project.git
