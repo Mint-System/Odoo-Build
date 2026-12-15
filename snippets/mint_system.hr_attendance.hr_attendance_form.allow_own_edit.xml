@@ -1,8 +1,12 @@
 <data priority="50">
+    <!-- Loaded so the readonly expressions below can evaluate the employee's company. -->
+    <xpath expr="//field[@id='employee_manager']" position="after">
+        <field name="x_employee_company_id" invisible="1"/>
+    </xpath>
     <field name="check_in" position="attributes">
-        <attribute name="readonly">not is_manager and employee_id.user_id != uid</attribute>
+        <attribute name="readonly">not is_manager and not (employee_id.user_id == uid and x_employee_company_id in (1, 3))</attribute>
     </field>
     <field name="check_out" position="attributes">
-        <attribute name="readonly">not is_manager and employee_id.user_id != uid</attribute>
+        <attribute name="readonly">not is_manager and not (employee_id.user_id == uid and x_employee_company_id in (1, 3))</attribute>
     </field>
 </data>
