@@ -1,22 +1,37 @@
 <data priority="50">
     <!-- The id's of the companies have to be adjusted -->
+    <!-- Dark mode is selected via the `color_scheme` cookie: Odoo 19 does not set
+         `data-bs-theme` on <html>, so a `[data-bs-theme="dark"]` selector never matches.
+         The `html body` prefix outranks Odoo's `.o_main_navbar{background-color:#FFF!important;}`. -->
     <xpath expr="//body" position="inside">
-        <t t-if="request.httprequest.cookies.get('cids') and request.httprequest.cookies.get('cids')[0] == '3'">
+        <t t-if="request.httprequest.cookies.get('cids') and request.httprequest.cookies.get('cids')[0] == '3' and not (request.httprequest.cookies.get('color_scheme') == 'dark')">
             <style>
-                .o_main_navbar {background-color: #D6EBF7!important;border-bottom: 0px;}
-                [data-bs-theme="dark"] .o_main_navbar {background-color: #1E3A4F!important;}
+                html body .o_main_navbar {background-color: #D6EBF7!important;border-bottom: 0px;}
             </style>
         </t>
-        <t t-if="request.httprequest.cookies.get('cids') and request.httprequest.cookies.get('cids')[0] == '4'">
+        <t t-if="request.httprequest.cookies.get('cids') and request.httprequest.cookies.get('cids')[0] == '3' and request.httprequest.cookies.get('color_scheme') == 'dark'">
             <style>
-                .o_main_navbar {background-color: #F7D6D6!important;border-bottom: 0px;}
-                [data-bs-theme="dark"] .o_main_navbar {background-color: #4A2528!important;}
+                html body .o_main_navbar {background-color: #1E3A4F!important;border-bottom: 0px;}
             </style>
         </t>
-        <t t-if="request.httprequest.cookies.get('cids') and request.httprequest.cookies.get('cids')[0] == '1'">
+        <t t-if="request.httprequest.cookies.get('cids') and request.httprequest.cookies.get('cids')[0] == '4' and not (request.httprequest.cookies.get('color_scheme') == 'dark')">
             <style>
-                .o_main_navbar {background-color: #D6F7DC!important;border-bottom: 0px;}
-                [data-bs-theme="dark"] .o_main_navbar {background-color: #1F3D28!important;}
+                html body .o_main_navbar {background-color: #F7D6D6!important;border-bottom: 0px;}
+            </style>
+        </t>
+        <t t-if="request.httprequest.cookies.get('cids') and request.httprequest.cookies.get('cids')[0] == '4' and request.httprequest.cookies.get('color_scheme') == 'dark'">
+            <style>
+                html body .o_main_navbar {background-color: #4A2528!important;border-bottom: 0px;}
+            </style>
+        </t>
+        <t t-if="request.httprequest.cookies.get('cids') and request.httprequest.cookies.get('cids')[0] == '1' and not (request.httprequest.cookies.get('color_scheme') == 'dark')">
+            <style>
+                html body .o_main_navbar {background-color: #D6F7DC!important;border-bottom: 0px;}
+            </style>
+        </t>
+        <t t-if="request.httprequest.cookies.get('cids') and request.httprequest.cookies.get('cids')[0] == '1' and request.httprequest.cookies.get('color_scheme') == 'dark'">
+            <style>
+                html body .o_main_navbar {background-color: #1F3D28!important;border-bottom: 0px;}
             </style>
         </t>
     </xpath>
