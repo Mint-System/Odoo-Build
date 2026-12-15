@@ -26,13 +26,13 @@ user_org=Mint-System
 Prepare the migration branch for the module.
 
 ```bash
-task prepare-migration-brach "$repo" "$module" "$source_version"
+task prepare-migration-brach "oca/$repo" "$module" "$source_version"
 ```
 
 Migrate the module.
 
 ```bash
-task migrate-module "$repo/$module"
+task migrate-module "oca/$repo/$module"
 ```
 
 Follow migration guide to update the module:
