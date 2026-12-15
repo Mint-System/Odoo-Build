@@ -1,0 +1,4 @@
+<data priority="50">
+  <xpath expr="//div[hasclass('ms-1')][span[@t-field='line.product_uom_id']]" position="replace"/>
+  <xpath expr="//div[@t-else='']/span[@t-field='line.product_uom_id']" position="replace"/>
+</data>

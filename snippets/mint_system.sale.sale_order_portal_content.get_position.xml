@@ -1,10 +1,17 @@
 <data priority="50">
-    <xpath expr="//table[@id='sales_order_table']//tr/th[1]" position="before">
-        <th class="text-left">Pos</th>
-    </xpath>
-    <xpath expr="//td[@id='default_code']" position="before">
-        <td id="position">
-            <span t-field="line.position"/>
-        </td>
-    </xpath>
+  <xpath expr="//table[@id='sales_order_table']//tr/th[1]" position="before">
+    <th class="text-start">Pos</th>
+  </xpath>
+  <xpath expr="//td[@id='default_code']" position="before">
+    <td id="position"><span t-field="line.position"/></td>
+  </xpath>
+  <xpath expr="//td[@name='td_combo_name']" position="before">
+    <td/>
+  </xpath>
+  <xpath expr="//td[@name='td_section_group_name']" position="before">
+    <td/>
+  </xpath>
+  <xpath expr="//t[@t-set='section_name_colspan']" position="after">
+    <t t-set="section_name_colspan" t-value="section_name_colspan + 1"/>
+  </xpath>
 </data>

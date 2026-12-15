@@ -1,15 +1,22 @@
 <data priority="50">
-    <xpath expr="//table[@id='sales_order_table']//tr/th[1]" position="before">
-        <th class="text-left">Referenz</th>
-    </xpath>
-    <xpath expr="//td[@id='product_name']" position="before">
-        <style>
-      td#default_code {
-        white-space: nowrap;
-      }
+  <xpath expr="//table[@id='sales_order_table']" position="before">
+    <style>
+      td#default_code { white-space: nowrap; }
     </style>
-        <td id="default_code">
-            <span t-field="line.product_id.default_code"/>
-        </td>
-    </xpath>
+  </xpath>
+  <xpath expr="//table[@id='sales_order_table']//tr/th[1]" position="before">
+    <th class="text-start">Referenz</th>
+  </xpath>
+  <xpath expr="//td[@name='td_product_name']" position="before">
+    <td id="default_code"><span t-field="line.product_id.default_code"/></td>
+  </xpath>
+  <xpath expr="//td[@name='td_combo_name']" position="before">
+    <td/>
+  </xpath>
+  <xpath expr="//td[@name='td_section_group_name']" position="before">
+    <td/>
+  </xpath>
+  <xpath expr="//t[@t-set='section_name_colspan']" position="after">
+    <t t-set="section_name_colspan" t-value="section_name_colspan + 1"/>
+  </xpath>
 </data>

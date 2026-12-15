@@ -1,0 +1,5 @@
+<data priority="50">
+  <xpath expr="//div[@t-else='']/span[@t-field='line.product_uom_qty']" position="attributes">
+    <attribute name="t-options-widget">"integer"</attribute>
+  </xpath>
+</data>

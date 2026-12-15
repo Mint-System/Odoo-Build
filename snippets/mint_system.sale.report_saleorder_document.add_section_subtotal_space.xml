@@ -1,7 +1,9 @@
 <data priority="50">
-    <xpath expr="//td[@name='td_section_subtotal']/.." position="after">
-        <tr>
+
+    <xpath expr="//tr[@name='tr_section']/.." position="before">
+        <tr t-if="is_section and not line_first">
             <td name="td_section_subtotal_space" colspan="99" height="25px"/>
         </tr>
     </xpath>
+
 </data>

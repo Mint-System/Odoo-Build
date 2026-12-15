@@ -1,5 +1,7 @@
 <data priority="50">
-    <xpath expr="//th[@t-if='display_discount']/span" position="replace">
-        <span>Rabatt</span>
-    </xpath>
+
+  <xpath expr="//th[@t-if='display_discount']/span" position="replace">
+    <span>Rabatt</span>
+  </xpath>
+ 
 </data>
