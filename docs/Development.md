@@ -37,6 +37,33 @@ Commit and push revision with tag:
 task commit-and-push-revision
 ```
 
+## Update the registered repos
+
+All repos in `.gitmodules` are updated in three steps: switch to the branch, pull it and store the
+resulting commits in `versions/$ODOO_VERSION`.
+
+ Repos checked out by commit keep their detached `HEAD`. Switch every repo to the branch.
+
+```bash
+./task switch-git-folder $ODOO_VERSION .
+```
+
+Pull the branch.
+
+```bash
+./task pull-git-folder $ODOO_VERSION .
+```
+
+Write the current commit of every repo to `.gitmodules` and copy it to `versions/$ODOO_VERSION`.
+
+```bash
+./task save-version
+```
+
+Run `./task checkout $ODOO_VERSION` to return to the pinned commits.
+
+Commit the updated `versions/$ODOO_VERSION/.gitmodules`.
+
 ## Update repo template from OCA repo template
 
 Prepare the enviroment:
