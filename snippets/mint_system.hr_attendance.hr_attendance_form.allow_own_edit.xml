@@ -1,0 +1,8 @@
+<data priority="50">
+    <field name="check_in" position="attributes">
+        <attribute name="readonly">not is_manager and employee_id.user_id != uid</attribute>
+    </field>
+    <field name="check_out" position="attributes">
+        <attribute name="readonly">not is_manager and employee_id.user_id != uid</attribute>
+    </field>
+</data>

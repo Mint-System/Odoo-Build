@@ -1,11 +1,23 @@
 <data priority="50">
     <!-- The id's of the companies have to be adjusted -->
     <xpath expr="//body" position="inside">
-        <t t-if="request.httprequest.cookies.get('cids') and request.httprequest.cookies.get('cids')[0] == '1'">
-            <style>.o_main_navbar {background-color: #57596F!important;border-bottom: 0px;}</style>
+        <t t-if="request.httprequest.cookies.get('cids') and request.httprequest.cookies.get('cids')[0] == '3'">
+            <style>
+                .o_main_navbar {background-color: #D6EBF7!important;border-bottom: 0px;}
+                [data-bs-theme="dark"] .o_main_navbar {background-color: #1E3A4F!important;}
+            </style>
         </t>
         <t t-if="request.httprequest.cookies.get('cids') and request.httprequest.cookies.get('cids')[0] == '4'">
-            <style>.o_main_navbar {background-color: #6B3C3C!important;border-bottom: 0px;}</style>
+            <style>
+                .o_main_navbar {background-color: #F7D6D6!important;border-bottom: 0px;}
+                [data-bs-theme="dark"] .o_main_navbar {background-color: #4A2528!important;}
+            </style>
+        </t>
+        <t t-if="request.httprequest.cookies.get('cids') and request.httprequest.cookies.get('cids')[0] == '1'">
+            <style>
+                .o_main_navbar {background-color: #D6F7DC!important;border-bottom: 0px;}
+                [data-bs-theme="dark"] .o_main_navbar {background-color: #1F3D28!important;}
+            </style>
         </t>
     </xpath>
 </data>
