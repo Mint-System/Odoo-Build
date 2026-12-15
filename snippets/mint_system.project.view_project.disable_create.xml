@@ -1,5 +1,5 @@
 <data priority="50">
-    <xpath expr="//tree" position="attributes">
+    <xpath expr="//list" position="attributes">
         <attribute name="create">0</attribute>
     </xpath>
 </data>
