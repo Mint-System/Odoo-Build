@@ -23,18 +23,28 @@ task build images/odoo --push
 
 Check the latest official Odoo image tag on <https://hub.docker.com/_/odoo/tags>.
 
-Replace the `-` with a `.` in the tag name and create a revision:
+Note the revision date an run this script to create, tag and push the revisions:
 
 ```bash
-task create-revision "$VERSION.YYYYDDMM"
+revision="20261215"
+
+# Create revisions
+while IFS= read -r version; do
+    [[ -z "$version" ]] && continue
+    echo "Create revision: $version.$revision"
+    task checkout "$version"
+    task create-revision "$version.$revision"
+    git add --all
+    task commit-and-push-revision "$version.$revision"
+done < <(task list-versions | sed '/13.0/d' | sed '/14.0/d')
 ```
 
 Replace all image references in the docs.
 
-Commit and push revision with tag:
+Upadte the revision docs with:
 
 ```bash
-task commit-and-push-revision
+task update-revisions-doc
 ```
 
 ## Update the registered repos
@@ -45,14 +55,14 @@ resulting commits in `versions/$ODOO_VERSION`.
 Switch every repo to the branch and pull it.
 
 ```bash
-./task switch-git-folder $ODOO_VERSION .
-./task pull-git-folder $ODOO_VERSION .
+task switch-git-folder $ODOO_VERSION .
+task pull-git-folder $ODOO_VERSION .
 ```
 
 Write the current commit of every repo to `.gitmodules` and copy it to `versions/$ODOO_VERSION`.
 
 ```bash
-./task save-version
+task save-version
 ```
 
 `task checkout $ODOO_VERSION` switches all repos to the branch and does not pin a commit, so it can run
