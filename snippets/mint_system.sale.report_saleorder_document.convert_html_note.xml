@@ -1,14 +1,10 @@
-<data priority="50">  
-    <td name="td_note_name" position="replace">
-        <t t-if="'&lt;!DOCTYPE html&gt;' in line.name">
-            <td name="td_note_name" colspan="99" t-att-class="padding_class">
-                <t t-raw="line.name.replace('&lt;!DOCTYPE html&gt;', '')"/>
-            </td>
-        </t>
-        <t t-else="">
-            <td name="td_note_name" colspan="99" t-att-class="padding_class">
-                <span t-field="line.name">A note, whose content usually applies to the section or product above.</span>
-            </td>
-        </t>
-    </td>
+<data priority="50">
+
+    <xpath expr="//td[@name='td_note_name']/span[@t-field='line.name']" position="replace">
+        <t t-if="'&lt;!DOCTYPE html&gt;' in (line.name or '')"
+           t-out="line.name.replace('&lt;!DOCTYPE html&gt;', '')"
+           t-options-widget="'html'"/>
+        <span t-else="" t-field="line.name"/>
+    </xpath>
+
 </data>
