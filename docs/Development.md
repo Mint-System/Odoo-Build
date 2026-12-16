@@ -28,7 +28,6 @@ Note the revision date an run this script to create, tag and push the revisions:
 ```bash
 revision="20261215"
 
-# Create revisions
 while IFS= read -r version; do
     [[ -z "$version" ]] && continue
     echo "Create revision: $version.$revision"
@@ -54,7 +53,18 @@ Update revision docs with:
 task update-revisions-doc
 ```
 
-Commit and push the changes.
+## Update revision tags
+
+In case the image has an issue and you want to rebuild a specific revision run:
+
+```bash
+revision="20261215"
+
+while IFS= read -r version; do
+    [[ -z "$version" ]] && continue
+    task commit-and-push-revision "$version.$revision"
+done < <(task list-versions | sed '/13.0/d' | sed '/14.0/d')
+```
 
 ## Update the registered repos
 
