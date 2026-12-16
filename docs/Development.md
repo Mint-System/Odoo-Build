@@ -79,15 +79,6 @@ before or after this sequence.
 
 Commit the updated `versions/$ODOO_VERSION/.gitmodules`.
 
-### Why `.gitmodules` needs the commit
-
-The `branch` alone is not enough. `task download-git-folder` reads `commit` and downloads
-`archive/<commit>.tar.gz`, there is no fallback to the branch. `checkout-git-folder` and
-`bin/update-modules-doc` read it as well.
-
-Because `save-version` writes the commit of the working tree, the recorded commit is whatever the repos
-were on when it ran. Run it after pulling, not before.
-
 ## Update repo template from OCA repo template
 
 Prepare the enviroment:
