@@ -39,13 +39,22 @@ while IFS= read -r version; do
 done < <(task list-versions | sed '/13.0/d' | sed '/14.0/d')
 ```
 
-Replace all image references in the docs.
+Replace image references in the docs.
 
-Upadte the revision docs with:
+```bash
+OLD="20261123"
+NEW="20261215"
+
+sed -i "s/$OLD/$NEW/g" ./images/odoo/README.md
+```
+
+Update revision docs with:
 
 ```bash
 task update-revisions-doc
 ```
+
+Commit and push the changes.
 
 ## Update the registered repos
 
