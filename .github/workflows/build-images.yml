@@ -21,13 +21,33 @@ jobs:
           echo "Using version: $VERSION"
       - name: Clone taskfile
         run: ./task clone-taskfile
+      - name: Install sops
+        env:
+          SOPS_VERSION: "3.13.3"
+        run: |
+          curl -fsSL -o /tmp/sops.deb \
+            "https://github.com/getsops/sops/releases/download/v${SOPS_VERSION}/sops_${SOPS_VERSION}_amd64.deb"
+          sudo apt-get install -y /tmp/sops.deb
+          sops --version
       - name: Load SSH key
-        run: ./task load-ssh-key
         env:
           GIT_AUTHOR_NAME: Mint Bot
           GIT_AUTHOR_EMAIL: bot@mint-system.ch
-          GIT_SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY_MINTBOT }}
-          GIT_SSH_PUBLIC_KEY: ${{ secrets.SSH_PUBLIC_KEY_MINTBOT }}
+          SOPS_AGE_KEY: ${{ secrets.SOPS_AGE_KEY }}
+        run: |
+          mkdir -p "$HOME/.ssh"
+          chmod 700 "$HOME/.ssh"
+          ssh-keyscan -H github.com > "$HOME/.ssh/known_hosts"
+
+          sops --extract '["private_key"]' --decrypt .github/secrets/ssh.yml | base64 -d > "$HOME/.ssh/id_ed25519"
+          sops --extract '["public_key"]' --decrypt .github/secrets/ssh.yml > "$HOME/.ssh/id_ed25519.pub"
+          chmod 600 "$HOME/.ssh/id_ed25519"
+
+          ssh-agent -a "$HOME/.ssh/agent.sock" > /dev/null
+          echo "SSH_AUTH_SOCK=$HOME/.ssh/agent.sock" >> "$GITHUB_ENV"
+          export SSH_AUTH_SOCK="$HOME/.ssh/agent.sock"
+          ssh-add "$HOME/.ssh/id_ed25519"
+          ssh-add -l
       - name: Load version
         run: ./task load-version $VERSION
       - name: Load latest revision

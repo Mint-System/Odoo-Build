@@ -131,7 +131,6 @@ help-table() {
     rows+=("get-module-checksum|<path>|Get module checksum.")
     rows+=("help|[grep]|Show help for commands.")
     rows+=("info||Show values of project env vars.")
-    rows+=("load-ssh-key||Load SSH private key from env var.")
     rows+=("update-module-license|<grep>|Update LICENSE file for each matching module.")
     rows+=("===RUN===| | ")
     rows+=("list-services||List available services.")
@@ -2246,21 +2245,6 @@ get-addons-path() {
     fi
 
     echo "$addons_path"
-}
-
-load-ssh-key() {
-    if [[ -n "$GIT_SSH_PRIVATE_KEY" ]]; then
-        echo 'Setup SSH key from env var.'
-        local decoded_git_ssh_private_key=$(echo -e "$GIT_SSH_PRIVATE_KEY" | base64 -d)
-        mkdir -p ~/.ssh
-        echo "$decoded_git_ssh_private_key" > ~/.ssh/id_ed25519
-        chmod 600 ~/.ssh/id_ed25519
-        eval "$(ssh-agent -s)"
-        ssh-add ~/.ssh/id_ed25519 || (echo 'Dumping ~/.ssh/id_ed25519 content:' && cat ~/.ssh/id_ed25519)
-    else
-        echo 'The SSH key env var is empty.'
-        exit 1
-    fi
 }
 
 update-module-license() {
