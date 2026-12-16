@@ -1,5 +1,5 @@
 <data priority="50">
-    <tree position="attributes">
+    <list position="attributes">
         <attribute name="delete">1</attribute>
-    </tree>
+    </list>
 </data>

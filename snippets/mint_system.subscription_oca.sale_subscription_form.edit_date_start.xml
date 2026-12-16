@@ -1,5 +1,4 @@
 <data priority="50">
     <field name="date_start" position="attributes">
-        <attribute name="attrs">{'readonly':[('active','=',False)]}</attribute>
-    </field>
+        <attribute name="readonly">active == False</attribute></field>
 </data>
