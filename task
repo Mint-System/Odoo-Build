@@ -269,7 +269,11 @@ _get-odoo-revision() {
     if [[ -z "$revision" ]]; then
         revision=$(grep -l "^ODOO_REF=$commit$" revisions/* 2>/dev/null | sort | tail -n1) || true
     fi
+
     if [[ -z "$revision" ]]; then
+        # The pinned commit is the tip of a version branch and has no dated revision file.
+        ODOO_REVISION=$(git config -f .gitmodules --get submodule.odoo.branch 2>/dev/null) || true
+        export ODOO_REVISION
         return 0
     fi
 
@@ -287,7 +291,9 @@ fi
 ODOO_RC="odoo.conf"
 export PYTHONPATH="$PWD/odoo" # Required so upgrade-util does not overwrite the odoo namespace
 _get-odoo-revision
-ODOO_VERSION=$(echo "$ODOO_REVISION" | cut -d'.' -f1-2)
+if [[ -n "$ODOO_REVISION" ]]; then
+    ODOO_VERSION=$(echo "$ODOO_REVISION" | cut -d'.' -f1-2)
+fi
 CONTAINER_CONFIG="$HOME/.docker/$CONTAINER_REGISTRY"
 
 USER_ORG=${USER_ORG:=Mint-System}

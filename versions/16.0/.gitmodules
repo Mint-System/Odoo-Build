@@ -7,27 +7,27 @@
 	path = oca/partner-contact
 	url = git@github.com:OCA/partner-contact.git
 	branch = 16.0
-	commit = 564cbc9c01d39626d39708345c4d6f7137f4b9d0
+	commit = 7acbeb8d0c21198d69a70ba1b1452a78e2a7aa55
 [submodule "addons/server_tools"]
 	path = addons/server_tools
 	url = git@github.com:Mint-System/Odoo-Apps-Server-Tools.git
 	branch = 16.0
-	commit = 854534eb5197f8d4bb4b54a8dbf90f9e552468ec
+	commit = 28b8de48dd52fa5d575ff89036909f6209138030
 [submodule "addons/project"]
 	path = addons/project
 	url = git@github.com:Mint-System/Odoo-Apps-Project.git
 	branch = 16.0
-	commit = 851a2650d35f80409a4f2fa41d3b9d70d3b294b4
+	commit = b3edf8e8f6e41351e48a2b4ff78407e941f2f0ee
 [submodule "oca/project"]
 	path = oca/project
 	url = git@github.com:OCA/project.git
 	branch = 16.0
-	commit = c1512f8290ac4a08540ce392605971a428e4c729
+	commit = 9e127785c1f398f1e9a642237cc98dc49183bd8b
 [submodule "oca/web"]
 	path = oca/web
 	url = git@github.com:OCA/web.git
 	branch = 16.0
-	commit = 7d35a2d7eb55c44f7efc291fdf1b31b801dda85d
+	commit = bda2c984d16e83aae07204f514948152fee87ae3
 [submodule "oca/timesheet"]
 	path = oca/timesheet
 	url = git@github.com:OCA/timesheet.git
@@ -42,7 +42,7 @@
 	path = oca/knowledge
 	url = git@github.com:OCA/knowledge.git
 	branch = 16.0
-	commit = 0076fb959a1c0fe8ffa2c31ebfda596fb4619d4e
+	commit = 1237fc6ad9d24265ab22946cb910f947b1699be9
 [submodule "oca/server-auth"]
 	path = oca/server-auth
 	url = git@github.com:OCA/server-auth.git
@@ -52,12 +52,12 @@
 	path = oca/server-backend
 	url = git@github.com:OCA/server-backend.git
 	branch = 16.0
-	commit = cd7440f310f181969bf11060efcf9c58dd09b3e4
+	commit = b2020bcdaf877f2119c4cd9608baa6ea8a8c5d05
 [submodule "oca/server-ux"]
 	path = oca/server-ux
 	url = git@github.com:OCA/server-ux.git
 	branch = 16.0
-	commit = 1e5c8b4cd3207273f693961c2bc80f3baef3c27e
+	commit = 7015ec0a5ebce79af35432f1f6679b510658a87d
 [submodule "oca/brand"]
 	path = oca/brand
 	url = git@github.com:OCA/brand.git
@@ -72,42 +72,42 @@
 	path = oca/website
 	url = git@github.com:OCA/website.git
 	branch = 16.0
-	commit = 6ece7e187ca64acdbd0020246b170c449d767b20
+	commit = 99e757dbbd01c6ce3a1f19ea05484d89d5ffb965
 [submodule "oca/reporting-engine"]
 	path = oca/reporting-engine
 	url = git@github.com:OCA/reporting-engine.git
 	branch = 16.0
-	commit = 2f366d6e9fa10661e39695a0a177b4fb79c1155a
+	commit = b00d3adce7fdf107f0daa77ed381e0d53a5da241
 [submodule "oca/server-tools"]
 	path = oca/server-tools
 	url = git@github.com:OCA/server-tools.git
 	branch = 16.0
-	commit = 42042e70359b7d560c2121678ab41162ba605cf9
+	commit = 473dbfe1ba37fa711aab0331a827f856db95b7f4
 [submodule "oca/product-attribute"]
 	path = oca/product-attribute
 	url = git@github.com:OCA/product-attribute.git
 	branch = 16.0
-	commit = 9d7d48a24a39a336282f0d5e8cf59c4aaea42931
+	commit = 970ecdd1ab60deff218b09647cceeaf791fdd758
 [submodule "oca/sale-workflow"]
 	path = oca/sale-workflow
 	url = git@github.com:OCA/sale-workflow.git
 	branch = 16.0
-	commit = 9440924bcc94780385a92438a96e9edc3897ecf4
+	commit = c582bf37af036bc6e707345019af30abb949c5f2
 [submodule "oca/social"]
 	path = oca/social
 	url = git@github.com:OCA/social.git
 	branch = 16.0
-	commit = 82e71938ef20108127a15420e2af8c16b24bcb72
+	commit = 26769e6f159effe837ea4717ac2cc1d76e213ed8
 [submodule "oca/bank-statement-import"]
 	path = oca/bank-statement-import
 	url = git@github.com:OCA/bank-statement-import.git
 	branch = 16.0
-	commit = 7cccf0fac0a4cfc0c987f28cd54aee0be8ed61fa
+	commit = 9686b62b39f4f24629aa37bb1163c957bdd56983
 [submodule "oca/rest-framework"]
 	path = oca/rest-framework
 	url = git@github.com:OCA/rest-framework.git
 	branch = 16.0
-	commit = 5e59aee8149cdae6ee6db34f81512c170daeb500
+	commit = fa39936d3897472bdafba5f0eb7541e1d83e562a
 [submodule "oca/contract"]
 	path = oca/contract
 	url = git@github.com:OCA/contract.git
@@ -117,17 +117,17 @@
 	path = oca/purchase-workflow
 	url = git@github.com:OCA/purchase-workflow.git
 	branch = 16.0
-	commit = ed0c807a5e667ac0c948ea2c255a0728ce44fb31
+	commit = 44665d705873e8d80c924fc99002869554d2bc47
 [submodule "oca/stock-logistics-warehouse"]
 	path = oca/stock-logistics-warehouse
 	url = git@github.com:OCA/stock-logistics-warehouse.git
 	branch = 16.0
-	commit = 03defaf92ffa5c3fc50923e14c49584aa8661afd
+	commit = d3feb6e219614d84bc96a80cbc520e57ce3fd590
 [submodule "oca/account-invoicing"]
 	path = oca/account-invoicing
 	url = git@github.com:OCA/account-invoicing.git
 	branch = 16.0
-	commit = 5ac9c3c68f172119e863c4b3fdac5f57025b57ad
+	commit = 0e2f4d622bb77933d315ff978fc503f8939bff34
 [submodule "oca/server-env"]
 	path = oca/server-env
 	url = git@github.com:OCA/server-env.git
@@ -147,17 +147,17 @@
 	path = oca/edi
 	url = git@github.com:OCA/edi.git
 	branch = 16.0
-	commit = d004bf80be75b992bed6ba2d8d4a2a42ee50c9fa
+	commit = 430869a3d0482583f36f369196b83256bc0e351f
 [submodule "oca/community-data-files"]
 	path = oca/community-data-files
 	url = git@github.com:OCA/community-data-files.git
 	branch = 16.0
-	commit = c4dec9263de31d1eb2c37ca1f3ee6b496e0878c5
+	commit = 44265f6b2781e214c96501843d62b6040a9b7535
 [submodule "oca/account-financial-reporting"]
 	path = oca/account-financial-reporting
 	url = git@github.com:OCA/account-financial-reporting.git
 	branch = 16.0
-	commit = 01cec0072663ca6d9beb02c1dabb174b6bf8c77e
+	commit = ecc2e15d4d68b279c47cc1f320959dc59bdf8f1c
 [submodule "oca/iot"]
 	path = oca/iot
 	url = git@github.com:OCA/iot.git
@@ -167,7 +167,7 @@
 	path = oca/manufacture
 	url = git@github.com:OCA/manufacture.git
 	branch = 16.0
-	commit = 85c91f76b5559a29e150b9c21694782566a10b14
+	commit = 19d710147fee79501b9fd5326831a3c7c2bf7462
 [submodule "oca/account-closing"]
 	path = oca/account-closing
 	url = git@github.com:OCA/account-closing.git
@@ -177,67 +177,67 @@
 	path = oca/account-financial-tools
 	url = git@github.com:OCA/account-financial-tools.git
 	branch = 16.0
-	commit = 43322bc2b937cbbecb8b79ccb039bd5aeb5a498b
+	commit = 0664bbd4c5fb406d4ed6a7ad12bd69a086385436
 [submodule "oca/bank-payment"]
 	path = oca/bank-payment
 	url = git@github.com:OCA/bank-payment.git
 	branch = 16.0
-	commit = b5dfc01ae09dc93f512b4f8677d3c634c71f92b6
+	commit = c0250f5a68b28b74f038ae68dc8b5dc9463d2e99
 [submodule "addons/sale_workflow"]
 	path = addons/sale_workflow
 	url = git@github.com:Mint-System/Odoo-Apps-Sale-Workflow.git
 	branch = 16.0
-	commit = 2c56a90fda9344008205f900890255c02f6369bd
+	commit = 82822fdb9abde9871e111595b6ce84336b22b4bb
 [submodule "oca/credit-control"]
 	path = oca/credit-control
 	url = git@github.com:OCA/credit-control.git
 	branch = 16.0
-	commit = d2e5b545dbfb31219a96fe9a9279788311127722
+	commit = ad6c300b0770e6d8e8ce16121435b2e8c0fa73c1
 [submodule "addons/hr"]
 	path = addons/hr
 	url = git@github.com:Mint-System/Odoo-Apps-HR.git
 	branch = 16.0
-	commit = a6e37ed127a4151567db2def9fa803f9a875e879
+	commit = c0e936c8968d10ecc2f1fa0409058e2d6ccc1dce
 [submodule "addons/manufacture"]
 	path = addons/manufacture
 	url = git@github.com:Mint-System/Odoo-Apps-Manufacture.git
 	branch = 16.0
-	commit = bc29f9df1e299ba40772fb673e0ba902b2d18daa
+	commit = aed02dd5681134e3700e9a4cfab2e33c3a2ac9eb
 [submodule "addons/stock_logistics_workflow"]
 	path = addons/stock_logistics_workflow
 	url = git@github.com:Mint-System/Odoo-Apps-Stock-Logistics-Workflow.git
 	branch = 16.0
-	commit = 6f274fa7249d051fd4f5209ef07d226e33dcd61f
+	commit = 0010c89bb0547da16e981f96ac90682e4a69129b
 [submodule "oca/stock-logistics-workflow"]
 	path = oca/stock-logistics-workflow
 	url = git@github.com:OCA/stock-logistics-workflow.git
 	branch = 16.0
-	commit = 5bc585498c6f2aaef3a363212088e283d0aa8749
+	commit = bcc500408753123dc203c5c20c74f06769d2ccf5
 [submodule "addons/website"]
 	path = addons/website
 	url = git@github.com:Mint-System/Odoo-Apps-Website.git
 	branch = 16.0
-	commit = 30daf5f8ed0260a4c9b046be75f1ab9faa5e47dd
+	commit = 0c57553bb574f1760804d5d124b01d765ae7642d
 [submodule "addons/product_attribute"]
 	path = addons/product_attribute
 	url = git@github.com:Mint-System/Odoo-Apps-Product-Attribute.git
 	branch = 16.0
-	commit = 97286d759748a6a400580533f83dc00ac69fdbe6
+	commit = 6c2be04bc706de7b01c8ba775aff356cae0674ae
 [submodule "addons/partner_contact"]
 	path = addons/partner_contact
 	url = git@github.com:mint-system/odoo-apps-partner-contact.git
 	branch = 16.0
-	commit = 3ee01c06fb71c1312a3ee0079317b09b74fd18e5
+	commit = ae5079d99681f08d9d13b366bfa1352ea2642a40
 [submodule "addons/vertical_saas"]
 	path = addons/vertical_saas
 	url = git@github.com:Mint-System/Odoo-Apps-Vertical-SaaS.git
 	branch = 16.0
-	commit = 1e787a9a34f2262d1607ad1cdd60cc9fbd16ed1a
+	commit = 31b5b2bc43b9d9e39ea2b9ba6f666f7e10628a4f
 [submodule "addons/social"]
 	path = addons/social
 	url = git@github.com:Mint-System/Odoo-Apps-Social.git
 	branch = 16.0
-	commit = 527360f1b44a01fed56230662e740b4f4e9158c4
+	commit = 3bff72b13015ca66b8c33c0f61b6fb61459e66e4
 [submodule "oca/management-system"]
 	path = oca/management-system
 	url = git@github.com:OCA/management-system.git
@@ -247,32 +247,32 @@
 	path = oca/hr-holidays
 	url = git@github.com:OCA/hr-holidays.git
 	branch = 16.0
-	commit = d42aac969b49a02ecf101824b114d22a7091c9f3
+	commit = b7022265f0dcee51d453ac25bffcd5e4e815c3f5
 [submodule "oca/sale-reporting"]
 	path = oca/sale-reporting
 	url = git@github.com:OCA/sale-reporting.git
 	branch = 16.0
-	commit = e378f2f29dd5119e6b585c017a7be67f8897716b
+	commit = b64c28b751cf579d00d3461514129840a3177e54
 [submodule "oca/account-reconcile"]
 	path = oca/account-reconcile
 	url = git@github.com:OCA/account-reconcile.git
 	branch = 16.0
-	commit = fd6a551e1e590ca0e4fca109d9f09a98f6c2b0dd
+	commit = cbd6bbab6a1d90daa6f737aeadd6dfab311482a4
 [submodule "addons/account_financial_reporting"]
 	path = addons/account_financial_reporting
 	url = git@github.com:Mint-System/Odoo-Apps-Account-Financial-Reporting.git
 	branch = 16.0
-	commit = d95c2ecfe634b01c27ba57377295f53582c019d0
+	commit = bb83dac7c9644917613cad1a9de5a9efa507b89b
 [submodule "addons/purchase_workflow"]
 	path = addons/purchase_workflow
 	url = git@github.com:Mint-System/Odoo-Apps-Purchase-Workflow.git
 	branch = 16.0
-	commit = cac7c9859931a4e4157687fc73bf2d30b76ccf16
+	commit = 9d1a028aa18ac5e1c693675d5e22da7204b158db
 [submodule "addons/account_invoicing"]
 	path = addons/account_invoicing
 	url = git@github.com:mint-system/odoo-apps-account-invoicing.git
 	branch = 16.0
-	commit = 718092f8603a7586cf2e1c6f5bbc82f9ac5522e1
+	commit = 1f50074675461ed346122a527f3828ceb5e6469d
 [submodule "oca/e-commerce"]
 	path = oca/e-commerce
 	url = git@github.com:OCA/e-commerce.git
@@ -282,12 +282,12 @@
 	path = oca/helpdesk
 	url = git@github.com:OCA/helpdesk.git
 	branch = 16.0
-	commit = cbeab76c97b12acfcfeced5fbedef15be0b84cdd
+	commit = 832be8af22753d2c64b1122cd784c9a52cc6c066
 [submodule "oca/queue"]
 	path = oca/queue
 	url = git@github.com:OCA/queue.git
 	branch = 16.0
-	commit = ced1d77c2b905ef98297fcac1bf14551caa66795
+	commit = 17db424329f02cda674c61df724650be1ffa1743
 [submodule "oca/hr-attendance"]
 	path = oca/hr-attendance
 	url = git@github.com:OCA/hr-attendance.git
@@ -302,56 +302,61 @@
 	path = addons/connector
 	url = git@github.com:Mint-System/Odoo-Apps-Connector.git
 	branch = 16.0
-	commit = e7178acf541ce897962ff78921961d95c405207f
+	commit = 923b287194d24c8850717c9e697ce802dd56c1da
 [submodule "addons/account_reconcile"]
 	path = addons/account_reconcile
 	url = git@github.com:Mint-System/Odoo-Apps-Account-Reconcile.git
 	branch = 16.0
-	commit = 69ab96a13c131c770544269f5762266fbc90290f
+	commit = a24c21e9dbcfc793221d0461126bc96370d8a189
 [submodule "oca/l10n-switzerland"]
 	path = oca/l10n-switzerland
 	url = git@github.com:OCA/l10n-switzerland.git
 	branch = 16.0
-	commit = 5484657c44494a08c9137353a01d53d23bc55e50
+	commit = bf1193f9b114537286ad10a5d922953e2d5e1767
 [submodule "oca/maintenance"]
 	path = oca/maintenance
 	url = git@github.com:OCA/maintenance.git
 	branch = 16.0
-	commit = 5e08d1f9f8e3c5a8a59adb9e8405588dc09989e0
+	commit = bb5609b26e7fa67a6bc75b9f427d41da5e1d7c88
 [submodule "oca/dms"]
 	path = oca/dms
 	url = git@github.com:OCA/dms.git
 	branch = 16.0
-	commit = f25da616e37003ad37acd7244b265fd757c1da7a
+	commit = 53eab107c68cdf49812fa4ad4f309ee15a037152
 [submodule "addons/spreadsheet"]
 	path = addons/spreadsheet
 	url = git@github.com:Mint-System/Odoo-Apps-Spreadsheet.git
 	branch = 16.0
-	commit = 4e3ac0ab19f2498bd8a55ea8d2cc2e51ed8d45bb
+	commit = 0289506467a5f95893d2009f71f72005c0aa19ea
 [submodule "enterprise"]
 	path = enterprise
 	url = git@github.com:odoo/enterprise.git
 	branch = 16.0
 	shallow = true
-	commit = 4bec45c7def75babb20e1ec25700dfd344b97ad0
+	commit = ba21ad607cca02f516f7840f7f735ae678a87c83
 [submodule "odoo"]
 	path = odoo
 	url = git@github.com:odoo/odoo.git
 	branch = 16.0
 	shallow = true
-	commit = d99cfca3ac0f6bdfb83dda27f2eff02695b7e1cd
+	commit = c74f5b67fad5adcd3c2f6f9f0338e0a3f7c2beb1
 [submodule "oca/openupgrade"]
 	path = oca/openupgrade
 	url = git@github.com:OCA/OpenUpgrade.git
 	branch = 16.0
-	commit = d38e3d7f3bf1a4c08f0b54a1ea5c407b17f70ebd
+	commit = efa01eac5fe544168243d6c0fcb3e19d81f05f66
 [submodule "oca/survey"]
 	path = oca/survey
 	url = git@github.com:OCA/survey.git
 	branch = 16.0
-	commit = f4f9b2246702612605752231494ad0cbe9e5389e
+	commit = 72f2e7f7e4e28b4b8ba23b0e8ac9c7775899968a
 [submodule "addons/sale_reporting"]
 	path = addons/sale_reporting
 	url = git@github.com:Mint-System/Odoo-Apps-sale_reporting
 	branch = 16.0
 	commit = 5be5af5c76f6f5c90d32e4c63d741ca08b889147
+[submodule "addons/certificate_planer"]
+	path = addons/certificate_planer
+	url = git@github.com:Mint-System/Certificate-Planner.git
+	branch = 16.0
+	commit = b01b1200c59d2548d88739f5b8b8cbda5b300a03
