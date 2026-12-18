@@ -34,4 +34,4 @@
 	path = addons/stock_logistics_workflow
 	url = git@github.com:Mint-System/Odoo-Apps-Stock-Logistics-Workflow
 	branch = 20.0
-	commit = 6b8b6e60143cff4030e8616806a5d43eabd636dc
+	commit = da12e3bc529008c7b7b69b25b965353237362547
