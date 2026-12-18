@@ -2044,7 +2044,7 @@ translate-module() {
     set-addons-path
     echo "Generate $language tranlsation file for $module_name on ${database}..."
     mkdir -p "$module_path/i18n/"
-    if [[ "$ODOO_VERSION" == "19.0" ]]; then
+    if [[ "$ODOO_VERSION" == "19.0" || "$ODOO_VERSION" == "20.0" ]]; then
         odoo --addons-path="$ADDONS_PATH" i18n export "$module_name" --languages "$language" -d "$database" -c "$ODOO_RC"
     else
         odoo --database="$database" --config="$ODOO_RC" --addons-path="$ADDONS_PATH" --modules "$module_name" -l "$language" --i18n-export "$module_path/i18n/$language.po"
