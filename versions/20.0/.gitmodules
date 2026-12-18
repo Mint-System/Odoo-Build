@@ -30,3 +30,8 @@
 	url = git@github.com:Mint-System/Odoo-Apps-Partner-Contact
 	branch = 20.0
 	commit = a25550ee2595b59adb5c4b3ab99f24562c520959
+[submodule "addons/stock_logistics_workflow"]
+	path = addons/stock_logistics_workflow
+	url = git@github.com:Mint-System/Odoo-Apps-Stock-Logistics-Workflow
+	branch = 20.0
+	commit = 6b8b6e60143cff4030e8616806a5d43eabd636dc
