@@ -3,20 +3,25 @@
 	url = git@github.com:odoo/odoo.git
 	branch = 20.0
 	shallow = true
-	commit = 52ac326eb1a118df0431c09a6ff5b9961d541699
+	commit = 8409da267165e5a842bf32eea5aefc955e63ec93
 [submodule "enterprise"]
 	path = enterprise
 	url = git@github.com:odoo/enterprise.git
 	branch = 20.0
 	shallow = true
-	commit = 11ab5e72db85bca77dce3eaa8e1401ab1633e04b
+	commit = c6a5e3d0bafb604806e88e4314a459f19aa6fbb8
 [submodule "addons/server_tools"]
 	path = addons/server_tools
 	url = git@github.com:Mint-System/Odoo-Apps-Server-Tools
 	branch = 20.0
-	commit = 08b74818cfb7600f0e0577d9545bdff9f9ff6740
+	commit = 8a7f8b936bbc60ea4d93d3d4692d5cd0c73a6684
 [submodule "addons/sale_reporting"]
 	path = addons/sale_reporting
 	url = git@github.com:Mint-System/Odoo-Apps-Sale-Reporting
 	branch = 20.0
 	commit = 54c0191347941ebc53ecedaff1fb7896050d5a53
+[submodule "addons/purchase_workflow"]
+	path = addons/purchase_workflow
+	url = git@github.com:Mint-System/Odoo-Apps-Purchase-Workflow
+	branch = 20.0
+	commit = 5975a49c392f9b2c1713651ebe918103784954b7
