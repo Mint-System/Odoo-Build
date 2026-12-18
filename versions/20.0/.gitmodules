@@ -14,7 +14,7 @@
 	path = addons/server_tools
 	url = git@github.com:Mint-System/Odoo-Apps-Server-Tools
 	branch = 20.0
-	commit = 8a7f8b936bbc60ea4d93d3d4692d5cd0c73a6684
+	commit = 2a241235464df7cb9900049348d6a956a314b258
 [submodule "addons/sale_reporting"]
 	path = addons/sale_reporting
 	url = git@github.com:Mint-System/Odoo-Apps-Sale-Reporting
@@ -24,19 +24,24 @@
 	path = addons/purchase_workflow
 	url = git@github.com:Mint-System/Odoo-Apps-Purchase-Workflow
 	branch = 20.0
-	commit = c2628edbd8d611795c01342676e5fd72d7657e79
+	commit = 44c180678dd546f79e064d2d852875101f213f49
 [submodule "addons/partner_contact"]
 	path = addons/partner_contact
 	url = git@github.com:Mint-System/Odoo-Apps-Partner-Contact
 	branch = 20.0
-	commit = a25550ee2595b59adb5c4b3ab99f24562c520959
+	commit = 8b79f7b0593cdbf7a12ea4e0668010b49bd885ac
 [submodule "addons/stock_logistics_workflow"]
 	path = addons/stock_logistics_workflow
 	url = git@github.com:Mint-System/Odoo-Apps-Stock-Logistics-Workflow
 	branch = 20.0
-	commit = da12e3bc529008c7b7b69b25b965353237362547
+	commit = ca3cab883dbf033c9a9981dbf8493c089301d88c
 [submodule "oca/sale-workflow"]
 	path = oca/sale-workflow
 	url = git@github.com:Mint-System/sale-workflow.git
 	branch = 20.0-mig-sale_partner_sale_contact
-	commit = eb05c578f16833c89269a25b7df39f225703b42a
+	commit = c41aa41049325a6bb50f882a4033e678b5ec5b85
+[submodule "addons/sale_workflow"]
+	path = addons/sale_workflow
+	url = git@github.com:Mint-System/Odoo-Apps-Sale-Workflow
+	branch = 20.0
+	commit = 8b5674d94278f85fbe041040a262dcc016d6d09b
