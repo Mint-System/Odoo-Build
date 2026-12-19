@@ -1,0 +1,6 @@
+<data priority="50">
+  <xpath expr="/form/sheet/group/group/div[4]" position="after">
+    <field name="x_stock_location" force_save="1" readonly="True">
+    </field>
+  </xpath>
+</data>

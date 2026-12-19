@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="x_stock_location" model="ir.model.fields">
+        <field name="field_description">Lagerort</field>
+        <field name="model">project.project</field>
+        <field name="model_id" ref="project.model_project_project"/>
+        <field name="name">x_stock_location</field>
+        <field name="readonly" eval="False"/>
+        <field name="store" eval="True"/>        
+        <field name="copied" eval="False"/>
+        <field name="ttype">one2many</field>
+        <field name="relation">stock.location</field>
+        <field name="relation_field">x_project</field>
+    </record>
+</odoo>
