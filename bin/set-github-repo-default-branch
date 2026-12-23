@@ -1,49 +1,82 @@
-#!/bin/bash
+#!/usr/bin/env bash
+# Set the default branch of the Odoo-Apps-* repos to 19.0 or the latest version branch.
+#
+# Only repos matching Odoo-Apps-* are touched, archived repos are skipped.
+#
+# Requires an authenticated `gh` cli (gh auth login).
+#
+# Usage: ./bin/set-github-repo-default-branch [org] [--dry-run]
 
-# Set your GitHub personal access token and organization name
-ACCESS_TOKEN=""
-ORG_NAME="Mint-System"
-NEW_DEFAULT_BRANCH="18.0"
+set -e
 
-if [[ -a ".env" && "$(cat .env | sed 's/^#.*//g')" ]]; then
-    export $(cat .env | sed 's/^#.*//g' | xargs)
-fi
+PREFERRED_BRANCH="19.0"
+# Only the Mint System module repos are touched, all other repos in the org are ignored.
+REPO_PATTERN='^Odoo-Apps-.*'
+ORG_NAME="${1:-Mint-System}"
+DRY_RUN="False"
+[[ "$*" == *"--dry-run"* ]] && DRY_RUN="True"
 
-# Check if the new default branch exists in the repository
-check_branch_existence() {
-    local repo_name=$1
-    local branch=$2
-    curl -s -o /dev/null -I -w "%{http_code}" -H "Authorization: token $ACCESS_TOKEN" \
-        "https://api.github.com/repos/$ORG_NAME/$repo_name/branches/$branch"
+get-repos() {
+    gh api "orgs/$ORG_NAME/repos?per_page=100" --paginate \
+        --jq '.[] | select(.archived | not) | "\(.name) \(.default_branch)"' \
+        | grep -Ee "$REPO_PATTERN" || true
 }
 
-# Get a list of repositories in the organization
-REPOS=$(curl -s -H "Authorization: token $ACCESS_TOKEN" \
-    "https://api.github.com/orgs/$ORG_NAME/repos?per_page=100")
+get-branches() {
+    gh api "repos/$ORG_NAME/$1/branches?per_page=100" --paginate --jq '.[].name' 2>/dev/null || true
+}
 
-# Loop through each repository in the organization
-for repo in $(echo "$REPOS" | jq -r '.[] | @base64'); do
-    name=$(echo "$repo" | base64 --decode | jq -r '.name')
-    default_branch=$(echo "$repo" | base64 --decode | jq -r '.default_branch')
+get-version-branches() {
+    local branches
+    branches=$(get-branches "$1")
+    echo "$branches" | grep -E '^[0-9]+\.[0-9]+$' | sort -V || true
+}
 
-    # Check if the repository's default branch doesn't match the new default branch
-    if [ "$default_branch" != "$NEW_DEFAULT_BRANCH" ]; then
-        # Check if the new default branch exists in the repository
-        if [ "$(check_branch_existence "$name" "$NEW_DEFAULT_BRANCH")" = "200" ]; then
-            # Get the current default branch of the repository
-            current_default_branch=$(curl -s -H "Authorization: token $ACCESS_TOKEN" \
-                "https://api.github.com/repos/$ORG_NAME/$name" | jq -r '.default_branch')
+# Pick 19.0 if available, otherwise the highest version branch.
+get-target-branch() {
+    local repo_name="$1"
+    local version_branches
+    version_branches=$(get-version-branches "$repo_name")
 
-            # Check if the current default branch matches the old default branch name
+    [[ -z "$version_branches" ]] && return 1
 
-            echo "Updating default branch for '$name' to '$NEW_DEFAULT_BRANCH'..."
-            curl -X PATCH -H "Authorization: token $ACCESS_TOKEN" \
-                -H "Accept: application/vnd.github.v3+json" \
-                -d "{\"default_branch\": \"$NEW_DEFAULT_BRANCH\"}" \
-                "https://api.github.com/repos/$ORG_NAME/$name"
-
-        else
-            echo "New default branch '$NEW_DEFAULT_BRANCH' doesn't exist in '$name'. Skipping update."
-        fi
+    if [[ $(echo "$version_branches" | grep -cx "$PREFERRED_BRANCH") -gt 0 ]]; then
+        echo "$PREFERRED_BRANCH"
+        return 0
     fi
-done
+
+    echo "$version_branches" | sort -V | tail -n1
+}
+
+set-default-branch() {
+    local repo_name="$1"
+    local branch="$2"
+
+    if [[ "$DRY_RUN" == "True" ]]; then
+        echo "Dry run: would set default branch of '$repo_name' to '$branch'."
+        return 0
+    fi
+
+    echo "Set default branch of '$repo_name' to '$branch'."
+    gh api --method PATCH "repos/$ORG_NAME/$repo_name" -f "default_branch=$branch" > /dev/null
+}
+
+while read -r name default_branch; do
+    [[ -z "$name" ]] && continue
+
+    target_branch=$(get-target-branch "$name") || {
+        echo "No version branch for '$name'. Skip."
+        continue
+    }
+
+    if [[ "$default_branch" == "$target_branch" ]]; then
+        echo "'$name' has default branch '$target_branch'. Skip."
+        continue
+    fi
+
+    set-default-branch "$name" "$target_branch"
+done < <(get-repos)
+
+if [[ "$DRY_RUN" == "True" ]]; then
+    echo "Dry run finished. No changes applied."
+fi

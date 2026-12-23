@@ -6,10 +6,12 @@ All notable changes to this project will be documented in this file. The format 
 
 ### Added
 
+- Added `task set-github-repo-default-branch` to set the default branch of `Odoo-Apps-*` repos to `19.0` or the latest version branch.
 - Added `Guides` docs section with guides for developing and migrating Mint System and OCA modules.
 
 ### Changed
 
+- Rewrote `bin/set-github-repo-default-branch` to use the `gh` cli instead of `curl` with a hardcoded GitHub token.
 - Updated repo templates and generated module docs for all `addons` submodules across Odoo 15.0 to 20.0 (`.pre-commit-config.yaml`, `.pylintrc`, `.ruff.toml`, `.gitignore`, `task`, `README.md` and `*/static/description/index.html`).
 - Renamed `docs/Development.md` to `docs/Usage.md` and moved the nav entry after `Home`.
 - Replaced `pgadmin4` container with `mailgate` in Docker Compose setup.

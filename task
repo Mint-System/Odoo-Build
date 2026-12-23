@@ -33,6 +33,7 @@ help-table() {
     rows+=("remove-git-folder|<path>|Remove git folders in path.")
     rows+=("ls-git-folder|<grep>|List git folders path space separated.")
     rows+=("reset-git-folder|<path>|Abort rebase and reset git folder.")
+    rows+=("set-github-repo-default-branch|[org][dry-run]|Set default branch of module repos.")
     rows+=("stage-git-folder|<path>|Stage all files in git folders in path.")
     rows+=("switch-git-folder|<branch><path>|Switch branch for git folders in .gitmodules.")
     rows+=("run-pre-commit|<path>|Run pre-commit in path.")
@@ -2195,6 +2196,13 @@ register-module-repos() {
     echo ""
 
     ./bin/register-module-repos "$path" "$version"
+}
+
+set-github-repo-default-branch() {
+    local org="${1:-$USER_ORG}"
+    local dry_run="${2:-}"
+
+    ./bin/set-github-repo-default-branch "$org" ${dry_run:+--dry-run}
 }
 
 # Helper commands
