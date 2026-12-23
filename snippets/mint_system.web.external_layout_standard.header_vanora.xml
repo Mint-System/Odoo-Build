@@ -1,0 +1,51 @@
+<data priority="50">
+    <xpath expr="/t/div" position="replace">
+
+        <style>
+                table.c_header tr {
+                    padding: 0 !important;
+                    margin: 0;
+                    line-height: 1.0;
+                    vertical-align: bottom;
+                }
+                table.c_header td {
+                    padding: 0 !important;
+                    margin: 0;
+                    vertical-align: bottom;
+                }
+                table.c_header td.logo {
+                    vertical-align: middle;
+                }
+        </style>
+
+        <t t-if="report_type == 'pdf'">
+            <div t-attf-class="header o_company_#{company.id}_layout" t-att-style="report_header_style">
+                <table class="c_header" style="width: 100%; font-size: 14px">
+                    <tbody>
+                        <tr>
+                            <td class="logo" rowspan="6" style="width:50%">
+                                <img t-if="company.logo" t-att-src="'/web/image/res.company/%s/logo' % company.id" style="height: 80px; margin-top:30px"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="padding-top:30px">VANORA AG</td>
+                            <td/>
+                        </tr>
+                        <tr>
+                            <td>Neulandstrasse 3</td>
+                            <td/>
+                        </tr>
+                        <tr>
+                            <td>CH-6203 Sempach Station</td>
+                            <td>Tel: +41 41 469 92 13</td>
+                        </tr>
+                        <tr>
+                            <td>Schweiz/Switzerland</td>
+                            <td>www.vanora.ch</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </t>
+    </xpath>
+</data>

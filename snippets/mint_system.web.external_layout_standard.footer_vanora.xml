@@ -1,0 +1,26 @@
+<data priority="50">
+  <xpath expr="//t[@t-call='web.external_layout_footer_content']/.." position="replace">
+
+    <t t-if="report_type == 'pdf'">
+      <div t-attf-class="footer o_standard_footer o_company_#{company.id}_layout">
+        <div style="border-top: 1px solid #000; padding-top: 5px;">
+          <table style="width: 100%; font-size: 14px;">
+            <tr style="line-height: 1.2; font-weight: bold">
+              <td>UBS Switzerland AG, CH-8090 Zürich</td>
+              <td>BC4835, Swift UBSWCHZH80A</td>
+            </tr>
+            <tr style="line-height: 1.2;">
+              <td>Konto CHF: IBAN CH49 0024 8248 2606 1301 X</td>
+              <td>Konto EUR: IBAN CH50 0024 8248 2606 1361 T</td>
+            </tr>
+            <tr style="line-height: 1.2;">
+              <td>Konto USD: IBAN CH24 0024 8248 2606 1360 F</td>
+              <td>Konto GBP: IBAN CH98 0024 8248 2606 1362 Z</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+    </t>
+
+  </xpath>
+</data>
