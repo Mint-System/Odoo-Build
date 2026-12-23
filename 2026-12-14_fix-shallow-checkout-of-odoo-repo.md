@@ -1,5 +1,5 @@
 ---
-commit_ref: 6b8632deaabe3c2927629b0cbe2a6500573564bf
+commit_ref: 97eb8c5a15c1b2302f61e3f806b472f72224e73d
 title: "Fix shallow checkout of Odoo repo"
 author: "Janik von Rotz <login@janikvonrotz.ch>"
 session_id: 01a27423-1fac-7798-8b14-9a28b6042222
