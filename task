@@ -1471,6 +1471,16 @@ generate-repo-docs(){
     echo "Copy $ODOO_VERSION template files to $repo_path."
     cp -r "templates/$ODOO_VERSION/." "$repo_path"
 
+    echo "Set --repo-name to Odoo-Apps-$REPO_NAME in .pre-commit-config.yaml."
+    sed -i "s/--repo-name=.*/--repo-name=Odoo-Apps-$REPO_NAME/" "$repo_path/.pre-commit-config.yaml"
+
+    local origin_url=$(git -C "$repo_path" remote get-url origin 2>/dev/null)
+    if [[ -n "$origin_url" ]]; then
+        local repo_name=$(basename "${origin_url%.git}")
+        echo "Set --repo-name to $repo_name from the git remote."
+        sed -i "s/--repo-name=.*/--repo-name=$repo_name/" "$repo_path/.pre-commit-config.yaml"
+    fi
+
     echo 'Remove deprecated repo files.'
     rm -f "$repo_path/.flake8"
     rm -f "$repo_path/.isort.cfg"
@@ -1644,6 +1654,11 @@ generate-module-docs() {
 
     local repo_url=$(git -C "$(dirname $module_path)" remote get-url origin)
     local repo_name=$(basename "${repo_url%.git}")
+    # Fall back to the folder-based name when the repo has no origin remote yet.
+    if [[ -z "$repo_name" ]]; then
+        local repo_folder=$(basename "$(cd "$(dirname $module_path)" && pwd)")
+        repo_name="Odoo-Apps-$(echo "$repo_folder" | sed 's/_/-/g' | sed 's/\b\(.\)/\u\1/g')"
+    fi
     echo "Generate OCA README.rst"
     oca-gen-addon-readme --org-name=$USER_ORG --repo-name=$repo_name --branch=$ODOO_VERSION  --addon-dir=$module_path
 }
