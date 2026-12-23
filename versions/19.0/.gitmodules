@@ -3,13 +3,13 @@
 	url = git@github.com:odoo/odoo.git
 	branch = 19.0
 	shallow = true
-	commit = dceed838e08cffe12ff944f9188afe8ac15a83d5
+	commit = a78f5f25b07cf623b6a0fe7faf0c49c35d9166fc
 [submodule "enterprise"]
 	path = enterprise
 	url = git@github.com:odoo/enterprise.git
 	branch = 19.0
 	shallow = true
-	commit = 4d1d8d7eed942fab689f0301bba36876ea25edf9
+	commit = 6a9f466693dd7f4194fb8e11acc5f152d52f8ff9
 [submodule "themes"]
 	path = themes
 	url = git@github.com:odoo/design-themes.git
@@ -29,17 +29,17 @@
 	path = addons/management_system
 	url = git@github.com:Mint-System/Odoo-Apps-Management-System.git
 	branch = 19.0
-	commit = 0effbb7e9c09bf23058e6df45c239e207824bfee
+	commit = 747ca51f606ff98ad7d81352381fb7237617fb4c
 [submodule "addons/sale_workflow"]
 	path = addons/sale_workflow
 	url = git@github.com:Mint-System/Odoo-Apps-Sale-Workflow.git
 	branch = 19.0
-	commit = 157e514d0bec29935b89248a8ca3b454d4473ae7
+	commit = 8b5674d94278f85fbe041040a262dcc016d6d09b
 [submodule "addons/account_invoicing"]
 	path = addons/account_invoicing
 	url = git@github.com:Mint-System/Odoo-Apps-Account-Invoicing.git
 	branch = 19.0
-	commit = c662c55bb19fc3837e3e65469e195edfc01e7ce3
+	commit = 7164584ee1c3205468dc080fc9e4eeb6f0e25c81
 [submodule "addons/purchase_workflow"]
 	path = addons/purchase_workflow
 	url = git@github.com:Mint-System/Odoo-Apps-Purchase-Workflow.git
@@ -69,7 +69,7 @@
 	path = addons/product_attribute
 	url = git@github.com:Mint-System/Odoo-Apps-Product-Attribute.git
 	branch = 19.0
-	commit = bae10e72fa13b1b29a9c01f4b4572be3465356e5
+	commit = 9086d30649b9f277dac87ec373a01ad67d81a5cc
 [submodule "oca/mass-mailing"]
 	path = oca/mass-mailing
 	url = git@github.com:OCA/mass-mailing.git
@@ -84,7 +84,7 @@
 	path = addons/website
 	url = git@github.com:Mint-System/Odoo-Apps-Website
 	branch = 19.0
-	commit = f1105f9a28eb6ac0280d55e9c4950c754f11dd2c
+	commit = b7f92bb010f00a80c9f4bc95976e0c4fab7b9e79
 [submodule "oca/hr-attendance"]
 	path = oca/hr-attendance
 	url = git@github.com:OCA/hr-attendance.git
@@ -94,17 +94,17 @@
 	path = addons/partner_contact
 	url = git@github.com:Mint-System/Odoo-Apps-Partner-Contact.git
 	branch = 19.0
-	commit = bfdf1e05934c7ac0853df6dba3d808c39bc1979e
+	commit = 1612eef1f5d6e37f20bc50c18aa30f70bd1cfc89
 [submodule "addons/tender"]
 	path = addons/tender
 	url = git@github.com:Mint-System/Odoo-Apps-Tender
 	branch = 19.0
-	commit = 39f57ea8a85be2528e1de082422f7a8f13b159b7
+	commit = 57a009f1c6196e03e281fbcb2c899cd320977618
 [submodule "addons/manufacture"]
 	path = addons/manufacture
 	url = git@github.com:Mint-System/manufacture.git
 	branch = 19.0
-	commit = 9f4463c84c1c7122cb8d321f90fc4955fc2d770c
+	commit = 4b3854ca580614b8da35257a40ffe94bbd905a49
 [submodule "oca/openupgrade"]
 	path = oca/openupgrade
 	url = git@github.com:OCA/OpenUpgrade.git
@@ -124,7 +124,7 @@
 	path = addons/contract
 	url = git@github.com:Mint-System/Odoo-Apps-contract
 	branch = 19.0
-	commit = 6fb572763c34209d5d8dd321e0758fcda56499a5
+	commit = da0ea5f587ba0635bf08552b2cc96a597929b066
 [submodule "oca/server-ux"]
 	path = oca/server-ux
 	url = git@github.com:OCA/server-ux.git
@@ -139,7 +139,7 @@
 	path = addons/project
 	url = git@github.com:Mint-System/Odoo-Apps-project
 	branch = 19.0
-	commit = ad0592826daede57e687e4a190d401724a18cbd6
+	commit = 4a4d918ac50229e4c25d446d0a09e21cee62cae2
 [submodule "oca/contract"]
 	path = oca/contract
 	url = git@github.com:OCA/contract.git
@@ -154,12 +154,12 @@
 	path = addons/account_financial_reporting
 	url = git@github.com:Mint-System/Odoo-Apps-Account-Financial-Reporting.git
 	branch = 19.0
-	commit = 33eb1458727da3705206e8f6b2b1c0b91a323f10
+	commit = 32ccb96472c14af73853cc8d6452a5ac9d5399e8
 [submodule "addons/hr"]
 	path = addons/hr
 	url = git@github.com:Mint-System/Odoo-Apps-HR.git
 	branch = 19.0
-	commit = 31707001877ffdcc4e3205cda3a5a27b8831eeed
+	commit = 09d05ffb349a756c3d208984e1e61cec8ca42c6a
 [submodule "oca/project"]
 	path = oca/project
 	url = git@github.com:OCA/project.git
@@ -169,9 +169,13 @@
 	path = addons/helpdesk
 	url = git@github.com:Mint-System/Odoo-Apps-helpdesk
 	branch = 19.0
-	commit = 69d7306d7368a297d98ceb40839ec7f26d8c3b73
+	commit = ebdb4ca8e778082b181b8111caa04f2815c8012f
 [submodule "addons/social"]
 	path = addons/social
 	url = git@github.com:Mint-System/Odoo-Apps-social
 	branch = 19.0
-	commit = f1dfdca67182db7edd750e268289599248be0c7d
+	commit = 9063cd16bf5d916c1a0bdada3f42978643f16922
+[submodule "addons/sale_stock_workflow"]
+	path = addons/sale_stock_workflow
+	url = git@github.com:Mint-System/Odoo-Apps-Sale-Stock-Workflow
+	branch = 19.0
