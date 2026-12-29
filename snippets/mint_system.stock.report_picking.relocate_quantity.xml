@@ -1,4 +1,4 @@
-<data inherit_id="stock.report_picking" priority="50">
+<data priority="50">
 
 	<xpath expr="//th[@id='product_uom_qty']" position="replace"/>
 
@@ -21,7 +21,7 @@
 			  <span id="qty_done">
 			    (<span t-esc="'%g' % ml.quantity_product_uom"/>)
 			  </span>			  
-			  <span id="product_uom_qty" t-esc="'%g' % (o.move_ids.product_uom_qty - ml.quantity_product_uom)"/>
+			  <span id="product_uom_qty" t-esc="'%g' % (ml.move_id.product_qty - ml.quantity_product_uom)"/>
 			</t>
 	
 			<span t-field="ml.product_uom_id" groups="uom.group_uom"/>
