@@ -1,30 +1,37 @@
-<data priority="50">
+<data priority="40">
     <xpath expr="//div[@class='act_as_row labels']" position="replace">
-        <div class="act_as_row labels">
-            <!--## col1 date-->
-            <div class="act_as_cell first_column" style="width: 7.78%; text-align: left">
-            Date
+
+        <!-- Account title row -->
+        <div class="act_as_row">
+            <div class="act_as_cell"/>
+            <div class="act_as_cell" style="text-align: left">
+                <span t-out="account['code']"/> - <span t-out="account['name']"/>
             </div>
-            <!--## col2 move-->
-            <div class="act_as_cell" style="width: 28%; text-align: left">Entry</div>
-            <!--## col3 account code-->
-            <div class="act_as_cell" style="width: 20%; text-align: left">
-                <t>Account</t>
-            </div>
-            <!--## col4 debit-->
-            <div class="act_as_cell amount" style="width: 8.89%;">Debit</div>
-            <!--## col5 credit-->
-            <div class="act_as_cell amount" style="width: 8.89%;">Credit</div>
-            <!--## col6 balance cumulated-->
-            <div class="act_as_cell amount" style="width: 8.89%;">
-            Cumul. Bal.
-            </div>
+            <div class="act_as_cell"/>
+            <div class="act_as_cell"/>
+            <div class="act_as_cell"/>
             <t t-if="foreign_currency">
-                <!--## col7 amount_currency-->
-                <div class="act_as_cell amount" style="width: 8.89%;">Amount cur.</div>
-                <!--## col8 amount_currency cumulated-->
-                <div class="act_as_cell amount" style="width: 8.89%;">Cumul cur.</div>
+                <div class="act_as_cell"/>
             </t>
+            <div class="act_as_cell"/>
         </div>
+
+        <!-- Column titles -->
+        <div class="act_as_row labels">
+            <!-- Hidden anchor for account_financial_report_contra_accounts, never printed -->
+            <t t-if="False" t-translation="off">
+                <div><div>Account</div><div/><div/><div/></div>
+            </t>
+            <div class="act_as_cell first_column" style="width: 8.5%; text-align: left">Date</div>
+            <div class="act_as_cell" style="width: 31.5%; text-align: left">Entry</div>
+            <div class="act_as_cell" style="width: 20%; text-align: left">Contra Account</div>
+            <div class="act_as_cell amount" style="width: 10%;">Debit</div>
+            <div class="act_as_cell amount" style="width: 10%;">Credit</div>
+            <t t-if="foreign_currency">
+                <div class="act_as_cell amount" style="width: 10%;">Cumul cur.</div>
+            </t>
+            <div class="act_as_cell amount" style="width: 10%;">Cumul. Bal.</div>
+        </div>
+
     </xpath>
 </data>
