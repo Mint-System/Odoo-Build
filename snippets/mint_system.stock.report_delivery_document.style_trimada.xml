@@ -45,7 +45,7 @@
 			  text-align: right;
 			}			
 			table.trimada tbody span#qty {
-			  font-weight: bold;
+			  font-weight: normal;
 			}
 			table.trimada tbody span#open_qty {
 			  font-weight: bold;
