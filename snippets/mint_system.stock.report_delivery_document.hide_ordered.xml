@@ -1,4 +1,8 @@
 <data priority="50">
-    <xpath expr="//th[@name='th_sm_ordered']" position="replace"/>
-    <xpath expr="//table[@name='stock_move_table']/tbody/tr/td[4]" position="replace"/>
+     <xpath expr="//table[@name='stock_move_table']//th[@name='th_sm_ordered']" position="attributes">
+        <attribute name="t-if">False</attribute>
+    </xpath>
+    <xpath expr="//table[@name='stock_move_table']//td[span[@t-field='move.product_uom_qty']]" position="attributes">
+        <attribute name="t-if">False</attribute>
+    </xpath>
 </data>
