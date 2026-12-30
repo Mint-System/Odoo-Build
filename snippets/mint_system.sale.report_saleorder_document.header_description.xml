@@ -1,0 +1,5 @@
+<data priority="50">
+    <xpath expr="//th[@name='th_description']" position="inside">
+           Description
+    </xpath>
+</data>
